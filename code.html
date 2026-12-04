@@ -1,0 +1,2434 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PineFiber Platform — แพลตฟอร์มรับซื้อใบสับปะรดและตรวจสอบย้อนกลับเส้นใย</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E09F1F',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DD',
+        'on-success-container': '#0B3B1D',
+        'warning': '#8F5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8B8',
+        'on-warning-container': '#4A2E00',
+        'light-primary': '#003629',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4D3E',
+        'light-on-primary-container': '#8ABDA9',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBA3C',
+        'light-on-secondary-container': '#6F4C00',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#673831',
+        'light-on-tertiary-container': '#E4A399',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F7',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#F9F9F7',
+        'light-surface-dim': '#DADAD8',
+        'light-surface-bright': '#F9F9F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EEEEEC',
+        'light-surface-container-high': '#E8E8E6',
+        'light-surface-container-highest': '#E2E3E1',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'light-inverse-surface': '#2F3130',
+        'light-inverse-on-surface': '#F1F1EF',
+        'light-inverse-primary': '#9ED1BD',
+        'dark-primary': '#9ED1BD',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1B4D3E',
+        'dark-on-primary-container': '#8ABDA9',
+        'dark-secondary': '#FFBA3C',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#CB8D00',
+        'dark-on-secondary-container': '#432C00',
+        'dark-tertiary': '#FAB6AC',
+        'dark-on-tertiary': '#4E241E',
+        'dark-tertiary-container': '#673831',
+        'dark-on-tertiary-container': '#E4A399',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121413',
+        'dark-on-background': '#E2E3E1',
+        'dark-surface': '#121413',
+        'dark-surface-dim': '#121413',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#1E201F',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E1',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#C0C9C3',
+        'dark-outline': '#8A938E',
+        'dark-outline-variant': '#404945',
+        'dark-inverse-surface': '#E2E3E1',
+        'dark-inverse-on-surface': '#2F3130',
+        'dark-inverse-primary': '#376757',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Chakra Petch"', 'sans-serif'],
+        'headline': ['"Chakra Petch"', 'sans-serif'],
+        'title': ['"Chakra Petch"', 'sans-serif'],
+        'body': ['"Sarabun"', 'sans-serif'],
+        'label': ['"Sarabun"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Sarabun:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-root" class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky App Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md pt-2.5 flex flex-col md:flex-row md:items-end md:justify-between gap-2">
+        <div class="flex items-center justify-between gap-3 pb-2">
+          <button id="btn-brand-home" type="button" class="flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+            </span>
+            <div>
+              <div class="font-headline text-title-md text-light-on-surface leading-none">PineFiber</div>
+              <div class="font-label text-label-sm text-light-on-surface-variant">แพลตฟอร์มเส้นใยใบสับปะรด B2B</div>
+            </div>
+          </button>
+          <span id="active-account-chip" class="md:hidden px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+            โหมดสาธารณะ
+          </span>
+        </div>
+
+        <!-- Role Switcher -->
+        <nav aria-label="สลับบทบาทผู้ใช้งาน" class="flex items-center gap-4 overflow-x-auto no-scrollbar" id="role-switcher">
+          <!-- Rendered by JS -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md py-gutter-lg">
+      <!-- Rendered by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-md px-gutter-md">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-light-on-surface-variant">
+        <p class="font-body text-body-md">PineFiber Platform · ระบบบริหารจัดการและตรวจสอบย้อนกลับเส้นใยใบสับปะรด</p>
+        <p class="font-mono text-mono-md">PF-2569 Traceability Standard</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-sm w-full p-gutter-lg flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 id="qr-modal-title" class="font-headline text-headline-md text-light-on-surface">รหัส QR ตรวจสอบย้อนกลับ</h2>
+          <p id="qr-modal-lot-id" class="font-mono text-mono-md text-light-primary"></p>
+        </div>
+        <button id="btn-close-qr" type="button" aria-label="ปิดหน้าต่าง QR" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col items-center gap-3">
+        <div id="qr-code-container" class="bg-light-surface-container-lowest p-3 rounded border border-light-outline-variant"></div>
+        <p id="qr-url-preview" class="font-mono text-label-sm text-light-on-surface-variant break-all text-center"></p>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant text-center">
+        สแกน QR ด้วยกล้องมือถือ หรือกดปุ่มด้านล่างเพื่อเปิดหน้าตรวจสอบล็อตทันที
+      </p>
+      <button id="btn-simulate-scan" type="button" class="w-full py-2.5 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+        เปิดหน้าตรวจสอบล็อต
+      </button>
+    </div>
+  </div>
+
+  <!-- CSV Export Modal -->
+  <div id="csv-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="csv-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-2xl w-full p-gutter-lg flex flex-col gap-4 max-h-[795px]" data-stitch-vh="max-h-[795px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 id="csv-modal-title" class="font-headline text-headline-md text-light-on-surface">ส่งออกรายงาน CSV</h2>
+          <p id="csv-modal-subtitle" class="font-body text-body-md text-light-on-surface-variant"></p>
+        </div>
+        <button id="btn-close-csv" type="button" aria-label="ปิดหน้าต่าง CSV" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <textarea id="csv-output-text" readonly rows="10" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low p-3 font-mono text-mono-md text-light-on-surface"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-copy-csv" type="button" class="inline-flex items-center gap-2 py-2 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span>คัดลอกข้อมูล CSV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script data-stitch-original-script="c0aa8e62d3485dab===../../images/hero_pineapple_leaves.jpg|||be7a0ec36cb6fe00===../../images/fiber_bundles_grade_a.jpg|||be7a0ec36cb6fe00===../../images/fiber_bundles_grade_a.jpg">
+    (function () {
+      const STORAGE_KEY = 'pinefiber_state_v2';
+
+      const PROCESS_STEP_NAMES = [
+        'รีดเอาเนื้อใบ',
+        'พักเส้นใย 1 คืน',
+        'ซักด้วยน้ำเปล่า (ไม่ใช้สารเคมี)',
+        'ตาก (แดด 2 วัน / ร่ม 3 วัน)',
+        'รีดซ้ำและคัดเกรด',
+        'บรรจุติด QR'
+      ];
+
+      const PROVINCE_CODES = {
+        'ราชบุรี': 'RB',
+        'ประจวบคีรีขันธ์': 'PK',
+        'เพชรบุรี': 'PB'
+      };
+
+      const BUSINESS_TYPES = [
+        'โรงปั่นด้าย/ทอผ้า',
+        'ผู้ผลิตวัสดุคล้ายหนังจากพืช',
+        'โรงงานคอมโพสิตยานยนต์',
+        'โรงงานกระดาษพิเศษ'
+      ];
+
+      // Anchor reference timestamp for realistic 24h demo timers
+      const NOW_MS = Date.now();
+      const hoursAgo = (h) => new Date(NOW_MS - h * 3600 * 1000).toISOString();
+
+      function buildInitialState() {
+        return {
+          role: 'public', // public | login | farmer | staff | admin | b2b
+          loggedInRole: null, // null | farmer | staff | admin | b2b
+          loginSelectedRole: 'farmer',
+          publicView: 'home', // home | trace
+          traceLotId: 'PF-2569-RB-0001',
+          farmerTab: 'book', // book | register | history | impact
+          staffTab: 'intake', // intake | process | grade | payment
+          adminTab: 'dashboard', // dashboard | queues | settings
+          activeFarmerId: 'FRM-01',
+          activeCustomerId: 'CUS-01',
+          selectedLotForProcess: 'PF-2569-PK-0008',
+          selectedLotForGrade: 'PF-2569-PB-0009',
+          settings: {
+            pricePerKg: 2.0,
+            refExtractionPct: 2.7,
+            dailyQuotaKg: 5000,
+            dailyQuotaSlots: 5,
+            gradeCriteria: {
+              A: 'เส้นยาวต่อเนื่อง สม่ำเสมอ สีขาวถึงครีม ไม่มีจุดดำ สะอาด (ความยาว ≥ 55 ซม., ความชื้น ≤ 10%)',
+              B: 'ยาวปานกลาง อาจมีจุดด่างเล็กน้อย (ความยาว 40–54 ซม., ความชื้น ≤ 12%)',
+              C: 'เส้นสั้นขาดเป็นท่อน หรือไม่สม่ำเสมอ (ความยาว < 40 ซม. หรือมีตำหนิ)'
+            }
+          },
+          farmers: [
+            { id: 'FRM-01', name: 'สมชาย ใจดี', phone: '081-000-1101', registeredAt: '2569-01-10' },
+            { id: 'FRM-02', name: 'วิไลวรรณ สุขสันต์', phone: '081-000-1102', registeredAt: '2569-01-14' },
+            { id: 'FRM-03', name: 'มานะ เกษตรรุ่ง', phone: '081-000-1103', registeredAt: '2569-01-22' },
+            { id: 'FRM-04', name: 'ประเสริฐ พืชผล', phone: '081-000-1104', registeredAt: '2569-02-02' },
+            { id: 'FRM-05', name: 'กัลยา ไร่ทอง', phone: '081-000-1105', registeredAt: '2569-02-08' },
+            { id: 'FRM-06', name: 'ธวัชชัย ดินดี', phone: '081-000-1106', registeredAt: '2569-02-15' }
+          ],
+          farms: [
+            { id: 'F-01', farmer_id: 'FRM-01', label: 'สวนสมชาย แปลงเหนือ', province: 'ราชบุรี', district: 'บ้านคา', subdistrict: 'บ้านคา', coords: '13.421, 99.381 (ใกล้วัดบ้านคา)', areaRai: 18, variety: 'ปัตตาเวีย', harvestWindow: 'มี.ค. – พ.ค.' },
+            { id: 'F-02', farmer_id: 'FRM-01', label: 'สวนสมชาย แปลงเนิน', province: 'ราชบุรี', district: 'สวนผึ้ง', subdistrict: 'ท่าเคย', coords: '13.532, 99.342', areaRai: 12, variety: 'ปัตตาเวีย', harvestWindow: 'เม.ย. – มิ.ย.' },
+            { id: 'F-03', farmer_id: 'FRM-02', label: 'สวนวิไลวรรณ', province: 'ราชบุรี', district: 'จอมบึง', subdistrict: 'รางบัว', coords: '13.612, 99.512', areaRai: 22, variety: 'นางแล', harvestWindow: 'ก.พ. – เม.ย.' },
+            { id: 'F-04', farmer_id: 'FRM-03', label: 'สวนมานะ', province: 'ประจวบคีรีขันธ์', district: 'ปราณบุรี', subdistrict: 'วังก์พง', coords: '12.412, 99.910', areaRai: 35, variety: 'ปัตตาเวีย', harvestWindow: 'มี.ค. – ก.ค.' },
+            { id: 'F-05', farmer_id: 'FRM-04', label: 'สวนประเสริฐ', province: 'ประจวบคีรีขันธ์', district: 'สามร้อยยอด', subdistrict: 'ไร่ใหม่', coords: '12.248, 99.932', areaRai: 28, variety: 'MD2', harvestWindow: 'เม.ย. – ก.ค.' },
+            { id: 'F-06', farmer_id: 'FRM-05', label: 'สวนกัลยา', province: 'เพชรบุรี', district: 'ท่ายาง', subdistrict: 'กลัดหลวง', coords: '12.882, 99.784', areaRai: 16, variety: 'ปัตตาเวีย', harvestWindow: 'มี.ค. – พ.ค.' },
+            { id: 'F-07', farmer_id: 'FRM-06', label: 'สวนธวัชชัย', province: 'เพชรบุรี', district: 'ชะอำ', subdistrict: 'ห้วยทรายเหนือ', coords: '12.765, 99.901', areaRai: 24, variety: 'ปัตตาเวีย', harvestWindow: 'ก.พ. – มิ.ย.' }
+          ],
+          bookings: [
+            { id: 'BK-201', farm_id: 'F-01', date: '2026-12-03', slot: '08:00–11:00', estWeightKg: 950, plannedCutDatetime: hoursAgo(4), status: 'นัดแล้ว' },
+            { id: 'BK-202', farm_id: 'F-04', date: '2026-12-03', slot: '13:00–16:00', estWeightKg: 1400, plannedCutDatetime: hoursAgo(2), status: 'นัดแล้ว' },
+            { id: 'BK-203', farm_id: 'F-06', date: '2026-12-04', slot: '08:00–11:00', estWeightKg: 800, plannedCutDatetime: new Date(NOW_MS + 18 * 3600 * 1000).toISOString(), status: 'นัดแล้ว' },
+            { id: 'BK-204', farm_id: 'F-02', date: '2026-12-02', slot: '08:00–11:00', estWeightKg: 700, plannedCutDatetime: hoursAgo(30), status: 'มาแล้ว' },
+            { id: 'BK-205', farm_id: 'F-03', date: '2026-12-01', slot: '13:00–16:00', estWeightKg: 1100, plannedCutDatetime: hoursAgo(50), status: 'ยกเลิก' }
+          ],
+          lots: [
+            {
+              lot_id: 'PF-2569-RB-0001', booking_id: 'BK-101', farm_id: 'F-01',
+              leafWeightKg: 1200, plantAgeMonths: 16, leafLengthCm: 78, defectNote: 'ใบสดสมบูรณ์ ไม่มีช้ำ',
+              cut_datetime: hoursAgo(190), received_datetime: hoursAgo(185), decorticated_datetime: hoursAgo(178),
+              status: 'ขายแล้ว',
+              steps: [
+                { name: PROCESS_STEP_NAMES[0], start: hoursAgo(180), end: hoursAgo(178), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[1], start: hoursAgo(178), end: hoursAgo(164), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[2], start: hoursAgo(164), end: hoursAgo(161), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[3], start: hoursAgo(161), end: hoursAgo(113), recorder: 'สมศักดิ์ ช่างรีด' },
+                { name: PROCESS_STEP_NAMES[4], start: hoursAgo(113), end: hoursAgo(110), recorder: 'สมศักดิ์ ช่างรีด' },
+                { name: PROCESS_STEP_NAMES[5], start: hoursAgo(110), end: hoursAgo(109), recorder: 'นิภา ศรีสุข' }
+              ],
+              quality: { avgLengthCm: 62, moisturePct: 8.5, tensileMpa: 412, color: 'ขาวครีมสม่ำเสมอ', clean: 'สะอาด ไม่มีจุดดำ', note: 'ผ่านเกณฑ์ส่งออกสิ่งทอ' },
+              batch: { dryFiberKg: 34.8, grade: 'A' },
+              payment: { amount: 2400, paidAt: hoursAgo(184), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-RB-0002', booking_id: 'BK-102', farm_id: 'F-02',
+              leafWeightKg: 850, plantAgeMonths: 15, leafLengthCm: 70, defectNote: 'ปลายใบแห้งเล็กน้อย',
+              cut_datetime: hoursAgo(168), received_datetime: hoursAgo(163), decorticated_datetime: hoursAgo(155),
+              status: 'ขายแล้ว',
+              steps: [
+                { name: PROCESS_STEP_NAMES[0], start: hoursAgo(157), end: hoursAgo(155), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[1], start: hoursAgo(155), end: hoursAgo(141), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[2], start: hoursAgo(141), end: hoursAgo(139), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[3], start: hoursAgo(139), end: hoursAgo(91), recorder: 'สมศักดิ์ ช่างรีด' },
+                { name: PROCESS_STEP_NAMES[4], start: hoursAgo(91), end: hoursAgo(89), recorder: 'สมศักดิ์ ช่างรีด' },
+                { name: PROCESS_STEP_NAMES[5], start: hoursAgo(89), end: hoursAgo(88), recorder: 'นิภา ศรีสุข' }
+              ],
+              quality: { avgLengthCm: 48, moisturePct: 10.2, tensileMpa: 335, color: 'ครีมอ่อน มีจุดด่างเล็กน้อย', clean: 'สะอาดปานกลาง', note: 'เหมาะกับวัสดุคล้ายหนัง' },
+              batch: { dryFiberKg: 22.9, grade: 'B' },
+              payment: { amount: 1700, paidAt: hoursAgo(162), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-RB-0003', booking_id: 'BK-103', farm_id: 'F-03',
+              leafWeightKg: 1100, plantAgeMonths: 17, leafLengthCm: 74, defectNote: 'ปกติ',
+              cut_datetime: hoursAgo(144), received_datetime: hoursAgo(139), decorticated_datetime: hoursAgo(130),
+              status: 'บรรจุแล้ว',
+              steps: PROCESS_STEP_NAMES.map((n, i) => ({ name: n, start: hoursAgo(132 - i * 10), end: hoursAgo(130 - i * 10), recorder: 'นิภา ศรีสุข' })),
+              quality: { avgLengthCm: 51, moisturePct: 9.8, tensileMpa: 350, color: 'ครีมอ่อน', clean: 'สะอาด', note: 'พร้อมจำหน่าย B2B' },
+              batch: { dryFiberKg: 30.2, grade: 'B' },
+              payment: { amount: 2200, paidAt: hoursAgo(138), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-PK-0004', booking_id: 'BK-104', farm_id: 'F-04',
+              leafWeightKg: 1500, plantAgeMonths: 16, leafLengthCm: 80, defectNote: 'ใบหนา ยาวดี',
+              cut_datetime: hoursAgo(125), received_datetime: hoursAgo(120), decorticated_datetime: hoursAgo(110),
+              status: 'บรรจุแล้ว',
+              steps: PROCESS_STEP_NAMES.map((n, i) => ({ name: n, start: hoursAgo(112 - i * 10), end: hoursAgo(110 - i * 10), recorder: 'สมศักดิ์ ช่างรีด' })),
+              quality: { avgLengthCm: 60, moisturePct: 8.9, tensileMpa: 405, color: 'ขาวครีม', clean: 'สะอาด ไม่มีจุดดำ', note: 'เกรดพรีเมียม' },
+              batch: { dryFiberKg: 42.0, grade: 'A' },
+              payment: { amount: 3000, paidAt: hoursAgo(119), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-PK-0005', booking_id: 'BK-105', farm_id: 'F-05',
+              leafWeightKg: 900, plantAgeMonths: 14, leafLengthCm: 65, defectNote: 'ใบสั้นบางส่วน',
+              cut_datetime: hoursAgo(110), received_datetime: hoursAgo(105), decorticated_datetime: hoursAgo(96),
+              status: 'บรรจุแล้ว',
+              steps: PROCESS_STEP_NAMES.map((n, i) => ({ name: n, start: hoursAgo(98 - i * 8), end: hoursAgo(96 - i * 8), recorder: 'นิภา ศรีสุข' })),
+              quality: { avgLengthCm: 36, moisturePct: 11.4, tensileMpa: 265, color: 'ครีมเข้ม', clean: 'มีเศษเยื่อเล็กน้อย', note: 'เหมาะกับกระดาษพิเศษ' },
+              batch: { dryFiberKg: 21.6, grade: 'C' },
+              payment: { amount: 1800, paidAt: hoursAgo(104), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-PB-0006', booking_id: 'BK-106', farm_id: 'F-06',
+              leafWeightKg: 1050, plantAgeMonths: 15, leafLengthCm: 72, defectNote: 'ปกติ',
+              cut_datetime: hoursAgo(96), received_datetime: hoursAgo(91), decorticated_datetime: hoursAgo(82),
+              status: 'คัดเกรดแล้ว',
+              steps: PROCESS_STEP_NAMES.slice(0, 5).map((n, i) => ({ name: n, start: hoursAgo(84 - i * 8), end: hoursAgo(82 - i * 8), recorder: 'นิภา ศรีสุข' })),
+              quality: { avgLengthCm: 49, moisturePct: 9.5, tensileMpa: 340, color: 'ครีม', clean: 'จุดด่างเล็กน้อย', note: 'รอบรรจุติด QR' },
+              batch: { dryFiberKg: 28.4, grade: 'B' },
+              payment: { amount: 2100, paidAt: hoursAgo(90), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-PB-0007', booking_id: 'BK-107', farm_id: 'F-07',
+              leafWeightKg: 980, plantAgeMonths: 16, leafLengthCm: 71, defectNote: 'ช้ำขอบใบเล็กน้อย',
+              cut_datetime: hoursAgo(80), received_datetime: hoursAgo(76), decorticated_datetime: hoursAgo(68),
+              status: 'คัดเกรดแล้ว',
+              steps: PROCESS_STEP_NAMES.slice(0, 5).map((n, i) => ({ name: n, start: hoursAgo(70 - i * 6), end: hoursAgo(68 - i * 6), recorder: 'สมศักดิ์ ช่างรีด' })),
+              quality: { avgLengthCm: 46, moisturePct: 10.1, tensileMpa: 325, color: 'ครีมอ่อน', clean: 'สะอาดปานกลาง', note: '' },
+              batch: { dryFiberKg: 26.5, grade: 'B' },
+              payment: { amount: 1960, paidAt: hoursAgo(75), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-PK-0008', booking_id: 'BK-108', farm_id: 'F-04',
+              leafWeightKg: 1300, plantAgeMonths: 15, leafLengthCm: 73, defectNote: 'ปกติ',
+              cut_datetime: hoursAgo(60), received_datetime: hoursAgo(56), decorticated_datetime: hoursAgo(47),
+              status: 'กำลังตาก',
+              steps: [
+                { name: PROCESS_STEP_NAMES[0], start: hoursAgo(49), end: hoursAgo(47), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[1], start: hoursAgo(47), end: hoursAgo(33), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[2], start: hoursAgo(33), end: hoursAgo(30), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[3], start: hoursAgo(30), end: null, recorder: 'นิภา ศรีสุข' }
+              ],
+              quality: { avgLengthCm: 47, moisturePct: 18.0, tensileMpa: 320, color: 'ครีม', clean: 'สะอาด', note: 'อยู่ระหว่างตากแดดวันที่ 2' },
+              batch: { dryFiberKg: 35.1, grade: 'B' },
+              payment: { amount: 2600, paidAt: hoursAgo(55), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-PB-0009', booking_id: 'BK-109', farm_id: 'F-06',
+              leafWeightKg: 760, plantAgeMonths: 14, leafLengthCm: 64, defectNote: 'ใบสั้นกว่ามาตรฐานเล็กน้อย',
+              cut_datetime: hoursAgo(48), received_datetime: hoursAgo(43), decorticated_datetime: hoursAgo(34),
+              status: 'กำลังตาก',
+              steps: [
+                { name: PROCESS_STEP_NAMES[0], start: hoursAgo(36), end: hoursAgo(34), recorder: 'สมศักดิ์ ช่างรีด' },
+                { name: PROCESS_STEP_NAMES[1], start: hoursAgo(34), end: hoursAgo(20), recorder: 'สมศักดิ์ ช่างรีด' },
+                { name: PROCESS_STEP_NAMES[2], start: hoursAgo(20), end: hoursAgo(18), recorder: 'สมศักดิ์ ช่างรีด' },
+                { name: PROCESS_STEP_NAMES[3], start: hoursAgo(18), end: null, recorder: 'สมศักดิ์ ช่างรีด' }
+              ],
+              quality: null,
+              batch: { dryFiberKg: 19.0, grade: 'C' },
+              payment: { amount: 1520, paidAt: hoursAgo(42), status: 'จ่ายแล้ว' }
+            },
+            {
+              lot_id: 'PF-2569-RB-0010', booking_id: 'BK-110', farm_id: 'F-01',
+              leafWeightKg: 1020, plantAgeMonths: 16, leafLengthCm: 75, defectNote: 'ปกติ',
+              cut_datetime: hoursAgo(36), received_datetime: hoursAgo(31), decorticated_datetime: hoursAgo(23),
+              status: 'กำลังสกัด',
+              steps: [
+                { name: PROCESS_STEP_NAMES[0], start: hoursAgo(25), end: hoursAgo(23), recorder: 'นิภา ศรีสุข' },
+                { name: PROCESS_STEP_NAMES[1], start: hoursAgo(23), end: null, recorder: 'นิภา ศรีสุข' }
+              ],
+              quality: { avgLengthCm: 50, moisturePct: 10.5, tensileMpa: 338, color: 'ครีม', clean: 'จุดด่างเล็กน้อย', note: '' },
+              batch: { dryFiberKg: 27.5, grade: 'B' },
+              payment: { amount: 2040, paidAt: hoursAgo(30), status: 'จ่ายแล้ว' }
+            },
+            // LOT 11: < 6 hours remaining in 24h window (YELLOW WARNING: cut 20.5 hours ago, not decorticated yet)
+            {
+              lot_id: 'PF-2569-RB-0011', booking_id: 'BK-204', farm_id: 'F-02',
+              leafWeightKg: 720, plantAgeMonths: 15, leafLengthCm: 71, defectNote: 'ต้องรีบเข้าเครื่องรีดภายใน 3.5 ชม.',
+              cut_datetime: hoursAgo(20.5), received_datetime: hoursAgo(3), decorticated_datetime: null,
+              status: 'รับแล้ว',
+              steps: [],
+              quality: null,
+              batch: null,
+              payment: { amount: 1440, paidAt: null, status: 'รอจ่ายเงิน' }
+            },
+            // LOT 12: > 24 hours overdue (RED ALERT: cut 27 hours ago, still not decorticated)
+            {
+              lot_id: 'PF-2569-PK-0012', booking_id: 'BK-112', farm_id: 'F-05',
+              leafWeightKg: 640, plantAgeMonths: 15, leafLengthCm: 69, defectNote: 'ขนส่งล่าช้า เกินกำหนด 24 ชม.',
+              cut_datetime: hoursAgo(27.0), received_datetime: hoursAgo(4), decorticated_datetime: null,
+              status: 'รับแล้ว',
+              steps: [],
+              quality: null,
+              batch: null,
+              payment: { amount: 1280, paidAt: null, status: 'รอจ่ายเงิน' }
+            }
+          ],
+          customers: [
+            { id: 'CUS-01', company: 'บจก. ไทยเท็กซ์ไทล์ไฟเบอร์', businessType: 'โรงปั่นด้าย/ทอผ้า' },
+            { id: 'CUS-02', company: 'บจก. วีแกนลีฟ แมททีเรียล', businessType: 'ผู้ผลิตวัสดุคล้ายหนังจากพืช' },
+            { id: 'CUS-03', company: 'บจก. สยามออโต้คอมโพสิต', businessType: 'โรงงานคอมโพสิตยานยนต์' },
+            { id: 'CUS-04', company: 'บจก. คราฟท์เปเปอร์ เอเชีย', businessType: 'โรงงานกระดาษพิเศษ' }
+          ],
+          orders: [
+            { id: 'ORD-501', customer_id: 'CUS-01', grade: 'A', qtyKg: 34.8, type: 'สั่งซื้อ', status: 'ส่งมอบแล้ว', lot_id: 'PF-2569-RB-0001', createdAt: '2569-11-28' },
+            { id: 'ORD-502', customer_id: 'CUS-02', grade: 'B', qtyKg: 22.9, type: 'สั่งซื้อ', status: 'ส่งมอบแล้ว', lot_id: 'PF-2569-RB-0002', createdAt: '2569-11-29' },
+            { id: 'ORD-503', customer_id: 'CUS-03', grade: 'B', qtyKg: 25.0, type: 'ขอตัวอย่าง', status: 'รอดำเนินการ', lot_id: 'PF-2569-RB-0003', createdAt: '2569-12-01' }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.lots) && Array.isArray(parsed.farmers)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return buildInitialState();
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+
+      // Check URL hash or query for ?lot=... or #lot=...
+      (function checkDeepLink() {
+        try {
+          const hash = window.location.hash || '';
+          const search = window.location.search || '';
+          let lotParam = null;
+          if (hash.startsWith('#lot=')) lotParam = decodeURIComponent(hash.slice(5));
+          else if (search.includes('lot=')) {
+            const p = new URLSearchParams(search);
+            lotParam = p.get('lot');
+          }
+          if (lotParam) {
+            state.role = 'public';
+            state.publicView = 'trace';
+            state.traceLotId = lotParam;
+          }
+        } catch (e) {}
+      })();
+
+      // Helpers
+      function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        const txt = document.getElementById('toast-message');
+        txt.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function fmtDateTime(iso) {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function fmtNum(n, dec = 0) {
+        return Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function getFarm(farmId) {
+        return state.farms.find(f => f.id === farmId) || { id: farmId, label: 'ไม่ระบุสวน', province: '-', district: '-', farmer_id: '' };
+      }
+
+      function getFarmer(farmerId) {
+        return state.farmers.find(f => f.id === farmerId) || { id: farmerId, name: 'ไม่ระบุ', phone: '-' };
+      }
+
+      function getFirstNameOnly(fullName) {
+        if (!fullName) return 'เกษตรกร';
+        return fullName.replace('', '').split(' ')[0];
+      }
+
+      function get24hInfo(lot) {
+        const cutMs = new Date(lot.cut_datetime).getTime();
+        const endMs = lot.decorticated_datetime ? new Date(lot.decorticated_datetime).getTime() : Date.now();
+        const elapsedHours = Math.max(0, (endMs - cutMs) / 3600000);
+        const remainingHours = 24 - elapsedHours;
+        const done = Boolean(lot.decorticated_datetime);
+
+        if (elapsedHours > 24) {
+          return {
+            elapsedHours,
+            remainingHours,
+            level: 'error',
+            badgeClass: 'bg-light-error-container text-light-on-error-container',
+            icon: 'warning',
+            text: done
+              ? `เกิน 24 ชม. (${elapsedHours.toFixed(1)} ชม.)`
+              : `เกิน 24 ชม. แล้ว (${elapsedHours.toFixed(1)} ชม.)`
+          };
+        }
+        if (!done && remainingHours < 6) {
+          return {
+            elapsedHours,
+            remainingHours,
+            level: 'warning',
+            badgeClass: 'bg-warning-container text-on-warning-container',
+            icon: 'schedule',
+            text: `เร่งด่วน · เหลือ ${remainingHours.toFixed(1)} ชม.`
+          };
+        }
+        return {
+          elapsedHours,
+          remainingHours,
+          level: 'success',
+          badgeClass: 'bg-success-container text-on-success-container',
+          icon: 'check_circle',
+          text: done
+            ? `ทันเวลา (${elapsedHours.toFixed(1)} ชม.)`
+            : `ปกติ · เหลือ ${remainingHours.toFixed(1)} ชม.`
+        };
+      }
+
+      function recommendGrade(avgLen, moisture, cleanText) {
+        const len = Number(avgLen || 0);
+        const moist = Number(moisture || 0);
+        const clean = (cleanText || '').trim();
+        if (len >= 55 && moist <= 10 && !clean.includes('ด่าง') && !clean.includes('เศษ')) return 'A';
+        if (len >= 40 && moist <= 12) return 'B';
+        return 'C';
+      }
+
+      function getGradeBadgeClass(grade) {
+        if (grade === 'A') return 'bg-success-container text-on-success-container';
+        if (grade === 'B') return 'bg-warning-container text-on-warning-container';
+        return 'bg-light-surface-container-high text-light-on-surface';
+      }
+
+      function generateNextLotId(province) {
+        const code = PROVINCE_CODES[province] || 'RB';
+        let maxSeq = 0;
+        state.lots.forEach(l => {
+          const parts = l.lot_id.split('-');
+          const num = parseInt(parts[3], 10);
+          if (!isNaN(num) && num > maxSeq) maxSeq = num;
+        });
+        const nextNum = String(maxSeq + 1).padStart(4, '0');
+        return `PF-2569-${code}-${nextNum}`;
+      }
+
+      // QR Modal
+      function openQrModal(lotId) {
+        const modal = document.getElementById('qr-modal');
+        const container = document.getElementById('qr-code-container');
+        const lotLabel = document.getElementById('qr-modal-lot-id');
+        const urlPreview = document.getElementById('qr-url-preview');
+
+        const base = window.location.href.split('#')[0];
+        const targetUrl = `${base}#lot=${encodeURIComponent(lotId)}`;
+        lotLabel.textContent = lotId;
+        urlPreview.textContent = targetUrl;
+        container.innerHTML = '';
+
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(container, {
+            text: targetUrl,
+            width: 176,
+            height: 176,
+            colorDark: '#003629',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          container.innerHTML = `<div class="w-44 h-44 flex items-center justify-center font-mono text-mono-md text-light-primary border border-light-outline-variant">QR: ${lotId}</div>`;
+        }
+
+        document.getElementById('btn-simulate-scan').onclick = () => {
+          modal.classList.add('hidden');
+          state.role = 'public';
+          state.publicView = 'trace';
+          state.traceLotId = lotId;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        modal.classList.remove('hidden');
+      }
+
+      document.getElementById('btn-close-qr').onclick = () => {
+        document.getElementById('qr-modal').classList.add('hidden');
+      };
+
+      // CSV Modal
+      function openCsvModal(title, rows) {
+        const csvText = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        document.getElementById('csv-modal-subtitle').textContent = `${title} · ${rows.length - 1} รายการ`;
+        document.getElementById('csv-output-text').value = csvText;
+        document.getElementById('csv-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('btn-close-csv').onclick = () => {
+        document.getElementById('csv-modal').classList.add('hidden');
+      };
+
+      document.getElementById('btn-copy-csv').onclick = async () => {
+        const txt = document.getElementById('csv-output-text').value;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('คัดลอกข้อมูล CSV เรียบร้อยแล้ว');
+        } catch (e) {
+          document.getElementById('csv-output-text').select();
+          showToast('เลือกข้อความ CSV แล้ว กด Ctrl+C เพื่อคัดลอก');
+        }
+      };
+
+      const btnResetDemo = document.getElementById('btn-reset-demo');
+      if (btnResetDemo) {
+        btnResetDemo.onclick = () => {
+          state = buildInitialState();
+          saveState();
+          render();
+          showToast('รีเซ็ตข้อมูลกลับสู่ค่าเริ่มต้นแล้ว');
+        };
+      }
+
+      document.getElementById('btn-brand-home').onclick = () => {
+        state.role = 'public';
+        state.publicView = 'home';
+        saveState();
+        render();
+      };
+
+      const ROLE_ACCOUNTS = {
+        farmer: { label: 'เกษตรกร', account: 'สมชาย ใจดี', idLabel: 'ชื่อผู้ใช้', presetId: 'farmer', presetPass: '1234', desc: 'ลงทะเบียนสวน นัดคิวส่งใบ และดูรายได้ของฉัน', icon: 'agriculture' },
+        staff: { label: 'เจ้าหน้าที่จุดรับใบ', account: 'นิภา ศรีสุข', idLabel: 'ชื่อผู้ใช้', presetId: 'staff', presetPass: '1234', desc: 'ชั่งน้ำหนักรับใบ จับเวลา 24 ชม. คัดเกรด และจ่ายเงิน', icon: 'scale' },
+        admin: { label: 'ผู้ดูแลระบบ (Admin)', account: 'เซน สุดหล่อ', idLabel: 'ชื่อผู้ใช้', presetId: 'admin', presetPass: '1234', desc: 'ดูแดชบอร์ดภาพรวม จัดการคิว ตั้งค่าราคา และส่งออก CSV', icon: 'analytics' },
+        b2b: { label: 'ลูกค้า B2B', account: 'บจก. ไทยเท็กซ์ไทล์ไฟเบอร์', idLabel: 'ชื่อผู้ใช้', presetId: 'customer', presetPass: '1234', desc: 'ดูสต็อกเส้นใย สั่งซื้อ/ขอตัวอย่าง และตรวจ QR ล็อต', icon: 'factory' }
+      };
+
+      // Render Top Navigation (2 buttons when logged out: Public + Login; when logged in: Public + Active Role + Logout)
+      function renderRoleSwitcher() {
+        const nav = document.getElementById('role-switcher');
+        const loggedRole = state.loggedInRole;
+        const navItems = [
+          { id: 'public', label: 'สาธารณะ' }
+        ];
+        if (loggedRole && ROLE_ACCOUNTS[loggedRole]) {
+          navItems.push({ id: loggedRole, label: ROLE_ACCOUNTS[loggedRole].label });
+        } else {
+          navItems.push({ id: 'login', label: 'เข้าสู่ระบบ' });
+        }
+
+        nav.innerHTML = navItems.map(item => {
+          const active = state.role === item.id;
+          return `
+            <button
+              type="button"
+              data-role-btn="${item.id}"
+              class="shrink-0 inline-flex items-center gap-1.5 pb-2.5 border-b-2 font-label text-label-lg transition-colors duration-state-change ${
+                active
+                  ? 'border-light-primary text-light-primary'
+                  : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'
+              }"
+            >
+              <span>${item.label}</span>
+            </button>
+          `;
+        }).join('') + (loggedRole && ROLE_ACCOUNTS[loggedRole] ? `
+          <button
+            id="btn-header-logout"
+            type="button"
+            class="shrink-0 inline-flex items-center gap-1 pb-2.5 border-b-2 border-transparent font-label text-label-lg text-light-error hover:text-light-on-surface transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span>ออกจากระบบ</span>
+          </button>
+        ` : '');
+
+        const chipText = loggedRole && ROLE_ACCOUNTS[loggedRole]
+          ? ROLE_ACCOUNTS[loggedRole].account
+          : 'โหมดสาธารณะ';
+        document.getElementById('active-account-chip').textContent = chipText;
+
+        nav.querySelectorAll('[data-role-btn]').forEach(btn => {
+          btn.onclick = () => {
+            const target = btn.getAttribute('data-role-btn');
+            state.role = target;
+            saveState();
+            render();
+          };
+        });
+
+        const headerLogoutBtn = document.getElementById('btn-header-logout');
+        if (headerLogoutBtn) {
+          headerLogoutBtn.onclick = () => {
+            state.loggedInRole = null;
+            state.role = 'public';
+            state.publicView = 'home';
+            saveState();
+            render();
+            showToast('ออกจากระบบแล้ว');
+          };
+        }
+      }
+
+      // ========================
+      // VIEW: LOGIN (4 ROLES)
+      // ========================
+      function renderLogin() {
+        const sel = state.loginSelectedRole || 'farmer';
+        const info = ROLE_ACCOUNTS[sel] || ROLE_ACCOUNTS.farmer;
+        const roleKeys = ['farmer', 'staff', 'admin', 'b2b'];
+
+        return `
+          <div class="max-w-4xl mx-auto flex flex-col gap-gutter-lg">
+            <div class="pb-3 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h1 class="font-headline text-headline-lg text-light-on-surface">เข้าสู่ระบบ PineFiber</h1>
+                <p class="font-body text-body-md text-light-on-surface-variant">เลือกบทบาท แล้วกรอกชื่อผู้ใช้งานและรหัสผ่านเพื่อเข้าสู่พื้นที่ทำงาน</p>
+              </div>
+              ${state.loggedInRole && ROLE_ACCOUNTS[state.loggedInRole] ? `
+                <button id="btn-logout-now" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-label text-label-sm hover:bg-light-error-container/40">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+                  <span>ออกจากระบบ (${ROLE_ACCOUNTS[state.loggedInRole].account})</span>
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+              <!-- 4 Role Cards -->
+              <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                ${roleKeys.map(key => {
+                  const r = ROLE_ACCOUNTS[key];
+                  const isSel = sel === key;
+                  return `
+                    <button
+                      type="button"
+                      data-login-role="${key}"
+                      class="text-left p-3.5 rounded-md border transition-colors duration-state-change flex items-start gap-3 ${
+                        isSel
+                          ? 'bg-light-surface-container-lowest border-light-primary ring-1 ring-light-primary'
+                          : 'bg-light-surface-container-low border-light-outline-variant hover:bg-light-surface-container-lowest'
+                      }"
+                    >
+                      <span class="w-9 h-9 rounded shrink-0 flex items-center justify-center ${isSel ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface-variant'}">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${r.icon}</span>
+                      </span>
+                      <div class="flex-1">
+                        <div class="font-title text-title-md text-light-on-surface">${r.label}</div>
+                        <div class="font-body text-body-md text-light-on-surface-variant">${r.desc}</div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Login Form -->
+              <form id="form-login-submit" novalidate class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+                  <div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">เข้าสู่ระบบในฐานะ</div>
+                    <h2 class="font-headline text-headline-md text-light-primary">${info.label}</h2>
+                  </div>
+                  <button id="btn-autofill-login" type="button" class="px-3 py-1.5 rounded bg-light-surface-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high">
+                    กรอกข้อมูลอัตโนมัติ
+                  </button>
+                </div>
+
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">${info.idLabel}</span>
+                  <input
+                    id="login-username"
+                    name="user"
+                    type="text"
+                    value=""
+                    placeholder="${info.presetId}"
+                    class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                  >
+                </label>
+
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">รหัสผ่าน</span>
+                  <div class="relative flex items-center">
+                    <input
+                      id="login-password"
+                      name="pass"
+                      type="password"
+                      value=""
+                      placeholder="1234"
+                      class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-3 pr-10 py-2.5 text-body-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                    >
+                    <button id="btn-toggle-pass" type="button" aria-label="แสดงหรือซ่อนรหัสผ่าน" class="absolute right-2.5 text-light-outline hover:text-light-on-surface">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                </label>
+
+                <p id="login-error-msg" class="hidden font-label text-label-sm text-light-error bg-light-error-container/50 px-3 py-2 rounded"></p>
+
+                <button type="submit" class="w-full py-2.5 px-5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  เข้าสู่ระบบ
+                </button>
+
+                <p class="font-label text-label-sm text-light-on-surface-variant text-center leading-relaxed">
+                  บัญชีใช้งาน: <span class="font-mono">farmer / 1234</span> · <span class="font-mono">staff / 1234</span> · <span class="font-mono">admin / 1234</span> · <span class="font-mono">customer / 1234</span>
+                </p>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      // ========================
+      // VIEW: PUBLIC
+      // ========================
+      function renderPublic() {
+        if (state.publicView === 'trace') return renderPublicTrace();
+        return `
+          <div class="flex flex-col gap-section">
+            <!-- Editorial Open Hero (no outer box, no eyebrow pill) -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+              <div class="lg:col-span-7 flex flex-col gap-5">
+                <div class="flex flex-col gap-3">
+                  <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+                    เปลี่ยนใบสับปะรดเหลือทิ้ง เป็นเส้นใยธรรมชาติเกรดอุตสาหกรรม
+                  </h1>
+                  <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                    PineFiber เชื่อมสวนสับปะรดกับโรงงานแปรรูป ตั้งแต่การนัดคิวรับซื้อ ชั่งน้ำหนัก จ่ายเงินเกษตรกรทันที สกัดเส้นใย คัดเกรด A/B/C และออกรหัส QR ตรวจสอบย้อนกลับทุกล็อต
+                  </p>
+                </div>
+
+                <!-- Joined Global-Brand Trace Search -->
+                <form id="form-public-trace" class="flex flex-col sm:flex-row sm:items-stretch max-w-xl rounded border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden focus-within:border-light-primary">
+                  <div class="relative flex-1 flex items-center">
+                    <span class="material-symbols-outlined absolute left-3 text-light-outline text-[20px]" aria-hidden="true">qr_code_scanner</span>
+                    <input
+                      id="input-trace-lot"
+                      type="text"
+                      value="${state.traceLotId}"
+                      placeholder="ใส่รหัสล็อต เช่น PF-2569-RB-0001"
+                      class="w-full border-0 bg-transparent pl-10 pr-3 py-3 font-mono text-mono-md text-light-on-surface focus:ring-0"
+                    >
+                  </div>
+                  <button type="submit" class="px-5 py-3 bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                    ตรวจสอบล็อตจาก QR
+                  </button>
+                </form>
+
+                <div class="flex flex-wrap items-center gap-4 font-label text-label-lg">
+                  <button type="button" data-quick-role="farmer" class="inline-flex items-center gap-1 text-light-primary hover:underline">
+                    <span>เข้าใช้งานมุมเกษตรกร</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                  <span class="text-light-outline-variant">|</span>
+                  <button type="button" data-quick-role="staff" class="inline-flex items-center gap-1 text-light-on-surface-variant hover:text-light-primary hover:underline">
+                    <span>มุมเจ้าหน้าที่จุดรับใบ</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+
+                <p class="font-label text-label-sm text-light-on-surface-variant pt-1 border-t border-light-outline-variant/60">
+                  เครือข่ายสวนสับปะรดนำร่อง: ราชบุรี · ประจวบคีรีขันธ์ · เพชรบุรี
+                </p>
+              </div>
+
+              <figure class="lg:col-span-5 flex flex-col gap-2">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrDgu2UskKJQqj9T5hXWoUx885jR1NN8-OuUKGQ31kMuHOKfjK2B_Mmgtgy4lIIWNXU2ZNkFZqOQvlqpFkg_3rGLF5cImdslRbJRXTQ5b-w9ob6YoboLcRnCuf6_EzDz1-w0nJQZMnZBttKibLmdPzSU91aWbJ9LCqc7QONUSUt29jYTq_xS7YK-_XEi4j4MTna2q5VPXXMxT67kMv66FsIUHkV7yW40vLAK4L-vJF6VwkI_ocvV8p38bGD6_aj_bw"
+                  alt="ใบสับปะรดสดที่เก็บเกี่ยวจากสวนเพื่อเข้าสู่กระบวนการสกัดเส้นใย PineFiber"
+                  class="w-full h-72 md:h-96 object-cover rounded border border-light-outline-variant"
+                >
+                <figcaption class="font-label text-label-sm text-light-on-surface-variant">
+                  ใบสับปะรดหลังเก็บเกี่ยวจากแปลงนำร่อง จ.ราชบุรี
+                </figcaption>
+              </figure>
+            </section>
+
+            <!-- Problem & Key Figures + Material Tangibility (Patagonia / Piñatex style) -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center border-y border-light-outline-variant py-gutter-lg">
+              <div class="lg:col-span-4">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrAFmBspYxnVLrdJ_QnuLpcM-UuTPyyM1FoZXY4vwvgouiMMjDxybE2Y7PfhFvmtDxf8SbcTAP8B09lEmNXo-ayHA7sc44pcD2FfuV9cRj7sikAaVzLCAk34srf220E2V9nXo7U8t2h2TiXYqCTdTEYcrQh7AIQ9qEJoP0-BOyXv4IQ1IrsC010pmT1pd_iblR3-pUMV16kLuEq_gz_xzlKAXHpVTROhyIjrOFuPM8wpX-OTqU7wHvjXygNmtlKjaZg"
+                  alt="เส้นใยใบสับปะรดแห้งคัดเกรด A พร้อมส่งมอบให้โรงงานแปรรูป"
+                  class="w-full h-56 object-cover rounded border border-light-outline-variant"
+                >
+              </div>
+              <div class="lg:col-span-8 flex flex-col gap-5">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <h2 class="font-headline text-headline-md text-light-on-surface">ปัญหาที่แก้และเป้าหมายโครงการ</h2>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">ลดการเผาและไถกลบ สร้างรายได้เพิ่มทันที</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant">
+                  <div class="py-3 sm:py-0 sm:pr-5 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">ใบสับปะรดเหลือทิ้งทั่วประเทศ</span>
+                    <span class="font-headline text-headline-lg text-light-primary tabular-nums">~2.7 ล้านตัน/ปี</span>
+                    <span class="font-body text-body-md text-light-on-surface-variant text-pretty">ทรัพยากรชีวมวลที่มักถูกเผาหรือไถกลบหลังเก็บเกี่ยว</span>
+                  </div>
+                  <div class="py-3 sm:py-0 sm:px-5 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">เกษตรกรผู้ปลูกสับปะรด</span>
+                    <span class="font-headline text-headline-lg text-light-primary tabular-nums">~31,000 ราย</span>
+                    <span class="font-body text-body-md text-light-on-surface-variant text-pretty">เครือข่ายสวนในราชบุรี ประจวบฯ และเพชรบุรี</span>
+                  </div>
+                  <div class="py-3 sm:py-0 sm:pl-5 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">เป้าหมายปีแรกของโครงการ</span>
+                    <span class="font-headline text-headline-lg text-light-secondary tabular-nums">100 ตันใบ/เดือน</span>
+                    <span class="font-body text-body-md text-light-on-surface-variant text-pretty">สกัดเส้นใยป้อนโรงงาน B2B ด้วยรหัส QR ทุกล็อต</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5 Workflow Steps: Clean Numbered Ledger List -->
+            <section class="flex flex-col gap-3">
+              <h2 class="font-headline text-headline-md text-light-on-surface">ขั้นตอนการทำงาน 5 ขั้น</h2>
+              <div class="divide-y divide-light-outline-variant border-y border-light-outline-variant">
+                ${[
+                  { step: '01', title: 'นัดคิวส่งใบ', desc: 'เกษตรกรเลือกวัน เวลา และน้ำหนักประมาณผ่านมือถือ' },
+                  { step: '02', title: 'ชั่งน้ำหนักรับใบ', desc: 'เจ้าหน้าที่ตรวจสภาพใบ บันทึกเวลาตัด และออกรหัสล็อตอัตโนมัติ' },
+                  { step: '03', title: 'จ่ายเงินทันที', desc: 'คำนวณยอดตามน้ำหนักจริงและยืนยันจ่ายเงินให้เกษตรกรทันที' },
+                  { step: '04', title: 'สกัดและคัดเกรด', desc: 'รีดเส้นใยใน 24 ชม. ซักน้ำเปล่า ตากแห้ง คัดเกรด A/B/C และติด QR' },
+                  { step: '05', title: 'ส่งมอบ B2B', desc: 'โรงงานแปรรูปตรวจสอบผลทดสอบและสั่งซื้อเส้นใยแบบตรวจสอบย้อนกลับได้' }
+                ].map(item => `
+                  <div class="py-3.5 grid grid-cols-12 gap-3 items-baseline">
+                    <span class="col-span-2 sm:col-span-1 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${item.step}</span>
+                    <h3 class="col-span-10 sm:col-span-3 font-title text-title-md text-light-on-surface">${item.title}</h3>
+                    <p class="col-span-10 col-start-3 sm:col-span-8 sm:col-start-auto font-body text-body-md text-light-on-surface-variant text-balance">${item.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderPublicTrace() {
+        const lot = state.lots.find(l => l.lot_id === state.traceLotId) || state.lots[0];
+        const farm = getFarm(lot.farm_id);
+        const farmer = getFarmer(farm.farmer_id);
+        const timer = get24hInfo(lot);
+        const extPct = lot.batch ? ((lot.batch.dryFiberKg / lot.leafWeightKg) * 100).toFixed(2) : '—';
+
+        return `
+          <div class="flex flex-col gap-gutter-lg max-w-3xl mx-auto">
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-back-public-home" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>กลับหน้าแรก</span>
+              </button>
+              <button id="btn-open-qr-trace" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                <span>แสดง QR ล็อตนี้</span>
+              </button>
+            </div>
+
+            <!-- Lot Switcher for quick demo -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">เลือกล็อตเพื่อตรวจสอบ:</span>
+              <select id="select-trace-lot" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-mono text-mono-md text-light-on-surface">
+                ${state.lots.map(l => `<option value="${l.lot_id}" ${l.lot_id === lot.lot_id ? 'selected' : ''}>${l.lot_id} (${l.status})</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- Lot Header Card -->
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-4">
+              <div class="flex flex-wrap items-start justify-between gap-3 border-b border-light-outline-variant pb-4">
+                <div>
+                  <div class="font-label text-label-sm text-light-on-surface-variant">ใบรับรองตรวจสอบย้อนกลับ (QR Traceability)</div>
+                  <h1 class="font-mono text-headline-lg text-light-primary">${lot.lot_id}</h1>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-sm">สถานะ: ${lot.status}</span>
+                  ${lot.batch ? `<span class="px-3 py-1 rounded-full font-label text-label-sm ${getGradeBadgeClass(lot.batch.grade)}">เกรด ${lot.batch.grade}</span>` : ''}
+                </div>
+              </div>
+
+              <!-- Privacy-safe origin info: ONLY farm ID + first name + district/province -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-light-surface-container-low rounded p-3">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">แหล่งที่มา (คุ้มครองข้อมูลส่วนบุคคล)</div>
+                  <div class="font-title text-title-md text-light-on-surface">${farm.id} · สวน${getFirstNameOnly(farmer.name)}</div>
+                  <div class="font-body text-body-md text-light-on-surface-variant">อ.${farm.district} จ.${farm.province} · พันธุ์ ${farm.variety}</div>
+                </div>
+                <div class="bg-light-surface-container-low rounded p-3">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">ผลผลิตเส้นใยและเวลา</div>
+                  <div class="font-title text-title-md text-light-on-surface tabular-nums">
+                    ${lot.batch ? `${fmtNum(lot.batch.dryFiberKg, 1)} กก. เส้นใยแห้ง (อัตราสกัด ${extPct}%)` : 'อยู่ระหว่างกระบวนการสกัด'}
+                  </div>
+                  <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">น้ำหนักใบดิบ ${fmtNum(lot.leafWeightKg)} กก.</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-md">
+                <div class="border border-light-outline-variant rounded p-3">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">วันเวลาที่ตัดใบ</div>
+                  <div class="font-mono text-mono-md tabular-nums">${fmtDateTime(lot.cut_datetime)}</div>
+                </div>
+                <div class="border border-light-outline-variant rounded p-3">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">วันเวลาที่รับเข้าจุดรับใบ</div>
+                  <div class="font-mono text-mono-md tabular-nums">${fmtDateTime(lot.received_datetime)}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ระยะเวลาจากตัดใบถึงรีดเส้นใย (เกณฑ์ 24 ชม.):</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-sm tabular-nums ${timer.badgeClass}">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">${timer.icon}</span>
+                  <span>${timer.text}</span>
+                </span>
+              </div>
+            </section>
+
+            <!-- Production Timeline -->
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-3">
+              <h2 class="font-headline text-headline-md text-light-on-surface">ไทม์ไลน์ขั้นตอนผลิต</h2>
+              <div class="flex flex-col gap-2">
+                ${PROCESS_STEP_NAMES.map((stepName, idx) => {
+                  const rec = (lot.steps || []).find(s => s.name === stepName);
+                  const isDone = rec && rec.end;
+                  const isActive = rec && !rec.end;
+                  return `
+                    <div class="flex items-start gap-3 p-3 rounded border ${isDone ? 'border-light-outline-variant bg-light-surface-container-low' : isActive ? 'border-light-primary bg-light-surface-variant/40' : 'border-light-outline-variant/60 bg-light-surface-container-lowest'}">
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-label text-label-sm ${isDone ? 'bg-success text-on-success' : isActive ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-outline'}">${idx + 1}</span>
+                      <div class="flex-1">
+                        <div class="font-label text-label-lg text-light-on-surface">${stepName}</div>
+                        <div class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                          ${rec ? `เริ่ม ${fmtDateTime(rec.start)} · เสร็จ ${rec.end ? fmtDateTime(rec.end) : 'กำลังดำเนินการ'} · ผู้บันทึก: ${rec.recorder}` : 'รอดำเนินการ'}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- Quality Test Results -->
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-3">
+              <h2 class="font-headline text-headline-md text-light-on-surface">ผลทดสอบคุณภาพเส้นใย</h2>
+              ${lot.quality ? `
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <div class="font-label text-label-sm text-light-on-surface-variant">ความยาวเฉลี่ย</div>
+                    <div class="font-headline text-title-md tabular-nums">${lot.quality.avgLengthCm} ซม.</div>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <div class="font-label text-label-sm text-light-on-surface-variant">ความชื้น</div>
+                    <div class="font-headline text-title-md tabular-nums">${lot.quality.moisturePct}%</div>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <div class="font-label text-label-sm text-light-on-surface-variant">แรงดึง (สุ่มตัวอย่าง)</div>
+                    <div class="font-headline text-title-md tabular-nums">${lot.quality.tensileMpa} MPa</div>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <div class="font-label text-label-sm text-light-on-surface-variant">สีเส้นใย</div>
+                    <div class="font-body text-body-md">${lot.quality.color}</div>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low col-span-2">
+                    <div class="font-label text-label-sm text-light-on-surface-variant">ความสะอาดและหมายเหตุ</div>
+                    <div class="font-body text-body-md">${lot.quality.clean}${lot.quality.note ? ` · ${lot.quality.note}` : ''}</div>
+                  </div>
+                </div>
+              ` : `<p class="font-body text-body-md text-light-on-surface-variant">ยังไม่มีผลทดสอบคุณภาพ (ล็อตอยู่ระหว่างดำเนินการ)</p>`}
+            </section>
+          </div>
+        `;
+      }
+
+      // ========================
+      // VIEW: FARMER
+      // ========================
+      function renderFarmer() {
+        const farmer = getFarmer(state.activeFarmerId);
+        const myFarms = state.farms.filter(f => f.farmer_id === farmer.id);
+        const myFarmIds = myFarms.map(f => f.id);
+        const myLots = state.lots.filter(l => myFarmIds.includes(l.farm_id));
+        const totalLeafKg = myLots.reduce((s, l) => s + l.leafWeightKg, 0);
+        const totalIncome = myLots.reduce((s, l) => s + (l.payment?.amount || 0), 0);
+
+        const tabs = [
+          { id: 'book', label: 'นัดคิวส่งใบ', icon: 'calendar_add_on' },
+          { id: 'register', label: 'ลงทะเบียนสวน', icon: 'add_location_alt' },
+          { id: 'history', label: 'ประวัติการส่ง', icon: 'receipt_long' },
+          { id: 'impact', label: 'สรุปผลลัพธ์ของฉัน', icon: 'eco' }
+        ];
+
+        let tabBody = '';
+        if (state.farmerTab === 'book') {
+          const todayStr = '2026-12-03';
+          const bookedToday = state.bookings.filter(b => b.date === todayStr && b.status !== 'ยกเลิก');
+          const usedKg = bookedToday.reduce((s, b) => s + b.estWeightKg, 0);
+          const remainingKg = Math.max(0, state.settings.dailyQuotaKg - usedKg);
+
+          tabBody = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <form id="form-farmer-book" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-4">
+                <h2 class="font-headline text-headline-md">นัดคิวส่งใบสับปะรด</h2>
+                <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-2">
+                  <span class="font-body text-body-md">โควต้ารับใบวันนี้ (${todayStr}): คิว ${bookedToday.length}/${state.settings.dailyQuotaSlots}</span>
+                  <span class="font-label text-label-lg text-light-primary tabular-nums">รับเพิ่มได้ ${fmtNum(remainingKg)} กก.</span>
+                </div>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">เลือกสวนที่จะส่งใบ (บริหารหลายสวน)</span>
+                  <select id="book-farm-id" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-lg">
+                    ${myFarms.map(f => `<option value="${f.id}">${f.label} (อ.${f.district} จ.${f.province} · ${f.areaRai} ไร่)</option>`).join('')}
+                  </select>
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">วันที่นัดส่งใบ</span>
+                    <input id="book-date" type="date" value="${todayStr}" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-lg">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">ช่วงเวลา</span>
+                    <select id="book-slot" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-lg">
+                      <option value="08:00–11:00">08:00–11:00 น.</option>
+                      <option value="13:00–16:00">13:00–16:00 น.</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">น้ำหนักใบโดยประมาณ (กก.)</span>
+                    <input id="book-weight" type="number" min="50" step="10" value="800" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-lg tabular-nums">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">วันเวลาที่จะตัดใบ (เพื่อคุม 24 ชม.)</span>
+                    <input id="book-cut" type="datetime-local" value="2026-12-03T06:00" required class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-lg">
+                  </label>
+                </div>
+                <button type="submit" class="py-2.5 px-5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  ยืนยันนัดคิวส่งใบ
+                </button>
+              </form>
+
+              <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <h3 class="font-title text-title-md">คิวที่นัดไว้ของฉัน</h3>
+                <div class="flex flex-col gap-2">
+                  ${state.bookings.filter(b => myFarmIds.includes(b.farm_id)).map(b => {
+                    const fm = getFarm(b.farm_id);
+                    return `
+                      <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-2">
+                        <div>
+                          <div class="font-label text-label-lg">${b.id} · ${fm.label}</div>
+                          <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">${b.date} (${b.slot}) · ~${fmtNum(b.estWeightKg)} กก.</div>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${b.status === 'นัดแล้ว' ? 'bg-warning-container text-on-warning-container' : b.status === 'มาแล้ว' ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container text-light-outline'}">${b.status}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.farmerTab === 'register') {
+          tabBody = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <form id="form-register-farm" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <h2 class="font-headline text-headline-md">ลงทะเบียนสวนสับปะรดเพิ่ม</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">ชื่อสวน / แปลง</span>
+                    <input id="reg-label" type="text" placeholder="เช่น สวนสมชาย แปลงใต้" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">เบอร์โทรติดต่อ</span>
+                    <input id="reg-phone" type="tel" value="${farmer.phone}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">จังหวัด</span>
+                    <select id="reg-province" class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                      <option value="ราชบุรี">ราชบุรี</option>
+                      <option value="ประจวบคีรีขันธ์">ประจวบคีรีขันธ์</option>
+                      <option value="เพชรบุรี">เพชรบุรี</option>
+                    </select>
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">อำเภอ</span>
+                    <input id="reg-district" type="text" placeholder="บ้านคา" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">ตำบล</span>
+                    <input id="reg-subdistrict" type="text" placeholder="บ้านคา" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                </div>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">พิกัด GPS หรือจุดสังเกต</span>
+                  <input id="reg-coords" type="text" placeholder="13.421, 99.381 (ทางเข้าติดคลองชลประทาน)" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">พื้นที่ปลูก (ไร่)</span>
+                    <input id="reg-rai" type="number" min="1" value="10" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">พันธุ์สับปะรด</span>
+                    <input id="reg-variety" type="text" value="ปัตตาเวีย" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">ช่วงเก็บเกี่ยว</span>
+                    <input id="reg-harvest" type="text" value="มี.ค. – มิ.ย." required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                </div>
+                <button type="submit" class="py-2.5 px-5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  บันทึกข้อมูลสวน
+                </button>
+              </form>
+
+              <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <h3 class="font-title text-title-md">สวนในความดูแลของฉัน (${myFarms.length} สวน)</h3>
+                <div class="flex flex-col gap-2">
+                  ${myFarms.map(f => `
+                    <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low">
+                      <div class="font-label text-label-lg">${f.id} · ${f.label}</div>
+                      <div class="font-body text-body-md text-light-on-surface-variant">ต.${f.subdistrict} อ.${f.district} จ.${f.province} · ${f.areaRai} ไร่ · พันธุ์${f.variety}</div>
+                      <div class="font-label text-label-sm text-light-outline">ช่วงเก็บเกี่ยว: ${f.harvestWindow}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.farmerTab === 'history') {
+          tabBody = `
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+              <h2 class="font-headline text-headline-md">ประวัติการส่งใบและรายได้ (${myLots.length} ล็อต)</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${myLots.map(l => {
+                  const fm = getFarm(l.farm_id);
+                  const isPaid = l.payment && l.payment.status.includes('จ่ายแล้ว');
+                  return `
+                    <article class="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-mono-md text-light-primary">${l.lot_id}</span>
+                        <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${isPaid ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container'}">${l.payment ? l.payment.status : 'รอคำนวณ'}</span>
+                      </div>
+                      <div class="font-body text-body-md text-light-on-surface">${fm.label} · น้ำหนักใบจริง <strong class="tabular-nums">${fmtNum(l.leafWeightKg)} กก.</strong></div>
+                      <div class="flex items-center justify-between pt-1 border-t border-light-outline-variant">
+                        <span class="font-headline text-title-md text-light-primary tabular-nums">${fmtNum(l.payment?.amount || 0)} บาท</span>
+                        <button type="button" data-open-qr="${l.lot_id}" class="inline-flex items-center gap-1 text-light-primary font-label text-label-sm underline">
+                          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_2</span>
+                          <span>ดู QR ล็อต</span>
+                        </button>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          tabBody = `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ใบสับปะรดที่ขายรวม</span>
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums">${fmtNum(totalLeafKg)} กก.</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">จาก ${myFarms.length} สวนในเครือข่าย</span>
+              </article>
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">รายได้รวม</span>
+                <span class="font-headline text-headline-lg text-light-secondary tabular-nums">${fmtNum(totalIncome)} บาท</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">จ่ายทันทีเมื่อชั่งน้ำหนักเสร็จ</span>
+              </article>
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ปริมาณใบที่เบี่ยงจากการเผา/ไถกลบ</span>
+                <span class="font-headline text-headline-lg text-success tabular-nums">${fmtNum(totalLeafKg)} กก.</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">เทียบเท่า ${fmtNum(totalLeafKg / 1000, 2)} ตันใบสด</span>
+              </article>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">บัญชีเกษตรกร</div>
+                <h1 class="font-headline text-headline-lg text-light-on-surface">สวัสดีคุณ${getFirstNameOnly(farmer.name)}</h1>
+              </div>
+              <select id="select-demo-farmer" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-label text-label-lg">
+                ${state.farmers.map(f => `<option value="${f.id}" ${f.id === state.activeFarmerId ? 'selected' : ''}>${f.name}</option>`).join('')}
+              </select>
+            </div>
+
+            <div role="tablist" class="inline-flex flex-wrap gap-1 p-1 rounded bg-light-surface-container self-start">
+              ${tabs.map(t => `
+                <button type="button" role="tab" aria-selected="${state.farmerTab === t.id}" data-farmer-tab="${t.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm font-label text-label-lg transition-colors ${state.farmerTab === t.id ? 'bg-light-surface-container-lowest text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface'}">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">${t.icon}</span>
+                  <span>${t.label}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            ${tabBody}
+          </div>
+        `;
+      }
+
+      // ========================
+      // VIEW: STAFF
+      // ========================
+      function renderStaff() {
+        const tabs = [
+          { id: 'intake', label: 'รับใบ & ชั่งน้ำหนัก', icon: 'scale' },
+          { id: 'process', label: 'ตัวนับ 24 ชม. & ผลิต', icon: 'timer' },
+          { id: 'grade', label: 'คัดเกรด & ออก QR', icon: 'fact_check' },
+          { id: 'payment', label: 'จ่ายเงินเกษตรกร', icon: 'payments' }
+        ];
+
+        let tabBody = '';
+        if (state.staffTab === 'intake') {
+          const pendingBookings = state.bookings.filter(b => b.status === 'นัดแล้ว');
+          tabBody = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <form id="form-staff-intake" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <h2 class="font-headline text-headline-md">รับใบและชั่งน้ำหนักจริง</h2>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">เลือกคิวที่นัดไว้</span>
+                  <select id="intake-booking-id" class="rounded border border-light-outline-variant px-3 py-2.5 text-body-lg">
+                    ${pendingBookings.length
+                      ? pendingBookings.map(b => {
+                          const fm = getFarm(b.farm_id);
+                          return `<option value="${b.id}">${b.id} · ${fm.label} (จ.${fm.province}) · ประมาณ ${b.estWeightKg} กก.</option>`;
+                        }).join('')
+                      : `<option value="">ไม่มีคิวรอดำเนินการ (สร้างล็อต Walk-in)</option>`
+                    }
+                  </select>
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">น้ำหนักใบจริง (กก.)</span>
+                    <input id="intake-weight" type="number" min="10" value="920" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">อายุต้น (เดือน)</span>
+                    <input id="intake-age" type="number" min="6" value="15" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">ความยาวใบ (ซม.)</span>
+                    <input id="intake-len" type="number" min="20" value="74" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                  </label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">เวลาตัดใบจริง</span>
+                    <input id="intake-cut" type="datetime-local" value="2026-12-03T05:30" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">สภาพใบ / ตำหนิ / ช้ำ</span>
+                    <input id="intake-defect" type="text" value="ใบสดสมบูรณ์ ไม่มีช้ำ" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                  </label>
+                </div>
+                <button type="submit" class="py-2.5 px-5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  บันทึกรับใบและสร้างรหัสล็อตอัตโนมัติ
+                </button>
+              </form>
+
+              <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+                <h3 class="font-title text-title-md">ล็อตล่าสุดในระบบ (${state.lots.length} ล็อต)</h3>
+                <div class="flex flex-col gap-2 max-h-96 overflow-y-auto">
+                  ${state.lots.slice().reverse().slice(0, 6).map(l => {
+                    const fm = getFarm(l.farm_id);
+                    const timer = get24hInfo(l);
+                    return `
+                      <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-mono text-mono-md text-light-primary">${l.lot_id}</span>
+                          <span class="px-2 py-0.5 rounded-full font-label text-label-sm ${timer.badgeClass}">${timer.text}</span>
+                        </div>
+                        <div class="font-body text-body-md text-light-on-surface-variant">${fm.label} · ${fmtNum(l.leafWeightKg)} กก. · สถานะ: ${l.status}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (state.staffTab === 'process') {
+          const activeLot = state.lots.find(l => l.lot_id === state.selectedLotForProcess) || state.lots[state.lots.length - 1];
+          const urgentLots = state.lots.filter(l => !l.decorticated_datetime);
+
+          tabBody = `
+            <div class="flex flex-col gap-gutter-md">
+              <!-- 24h Alert Strip -->
+              <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-headline text-headline-md">ตัวนับเวลา 24 ชั่วโมง (ตัดใบ → รีดเส้นใย)</h2>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">เตือนอัตโนมัติเมื่อเหลือ &lt; 6 ชม. หรือเกิน 24 ชม.</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${urgentLots.length ? urgentLots.map(l => {
+                    const t = get24hInfo(l);
+                    const fm = getFarm(l.farm_id);
+                    return `
+                      <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+                        <div>
+                          <div class="font-mono text-mono-md text-light-primary">${l.lot_id}</div>
+                          <div class="font-body text-body-md text-light-on-surface-variant">${fm.label} · ตัดเมื่อ ${fmtDateTime(l.cut_datetime)}</div>
+                        </div>
+                        <div class="flex flex-col items-end gap-1">
+                          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-sm tabular-nums ${t.badgeClass}">
+                            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">${t.icon}</span>
+                            <span>${t.text}</span>
+                          </span>
+                          <button type="button" data-pick-process-lot="${l.lot_id}" class="font-label text-label-sm text-light-primary underline">บันทึกขั้นตอน</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('') : `<p class="font-body text-body-md text-success">ทุกล็อตผ่านการรีดเอาเนื้อใบเรียบร้อยแล้ว</p>`}
+                </div>
+              </section>
+
+              <!-- Step Recorder -->
+              <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <h3 class="font-headline text-headline-md">บันทึก 6 ขั้นตอนผลิต</h3>
+                  <select id="select-process-lot" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md">
+                    ${state.lots.map(l => `<option value="${l.lot_id}" ${l.lot_id === activeLot.lot_id ? 'selected' : ''}>${l.lot_id} (${l.status})</option>`).join('')}
+                  </select>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${PROCESS_STEP_NAMES.map((stepName, idx) => {
+                    const rec = (activeLot.steps || []).find(s => s.name === stepName);
+                    const isDone = rec && rec.end;
+                    return `
+                      <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-2">
+                        <div>
+                          <div class="font-label text-label-lg">${idx + 1}. ${stepName}</div>
+                          <div class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                            ${rec ? `เริ่ม ${fmtDateTime(rec.start)} · ${rec.end ? `เสร็จ ${fmtDateTime(rec.end)}` : 'กำลังทำ'}` : 'ยังไม่เริ่ม'}
+                          </div>
+                        </div>
+                        <button type="button" data-complete-step="${idx}" data-lot-id="${activeLot.lot_id}" ${isDone ? 'disabled' : ''} class="shrink-0 px-3 py-1.5 rounded font-label text-label-sm ${isDone ? 'bg-success-container text-on-success-container cursor-default' : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'}">
+                          ${isDone ? 'เสร็จแล้ว' : 'บันทึกเสร็จตอนนี้'}
+                        </button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            </div>
+          `;
+        } else if (state.staffTab === 'grade') {
+          const lot = state.lots.find(l => l.lot_id === state.selectedLotForGrade) || state.lots[0];
+          const q = lot.quality || { avgLengthCm: 56, moisturePct: 9.2, tensileMpa: 380, color: 'ขาวครีม', clean: 'สะอาด ไม่มีจุดดำ', note: '' };
+          const dryKg = lot.batch ? lot.batch.dryFiberKg : Number((lot.leafWeightKg * (state.settings.refExtractionPct / 100)).toFixed(1));
+          const suggested = recommendGrade(q.avgLengthCm, q.moisturePct, q.clean);
+
+          tabBody = `
+            <form id="form-staff-grade" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-4 max-w-3xl">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-md">คัดเกรดและบันทึกผลทดสอบ</h2>
+                <select id="select-grade-lot" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-md">
+                  ${state.lots.map(l => `<option value="${l.lot_id}" ${l.lot_id === lot.lot_id ? 'selected' : ''}>${l.lot_id} (${l.batch ? `เกรด ${l.batch.grade}` : 'รอคัดเกรด'})</option>`).join('')}
+                </select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">น้ำหนักเส้นใยแห้ง (กก.)</span>
+                  <input id="grade-dry-kg" type="number" step="0.1" value="${dryKg}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">ความยาวเฉลี่ย (ซม.)</span>
+                  <input id="grade-len" type="number" value="${q.avgLengthCm}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">ความชื้น (%)</span>
+                  <input id="grade-moist" type="number" step="0.1" value="${q.moisturePct}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">แรงดึงสุ่มตัวอย่าง (MPa)</span>
+                  <input id="grade-tensile" type="number" value="${q.tensileMpa}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">สีเส้นใย</span>
+                  <input id="grade-color" type="text" value="${q.color}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">ความสะอาด</span>
+                  <input id="grade-clean" type="text" value="${q.clean}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                </label>
+              </div>
+              <div class="p-3 rounded bg-light-surface-variant/50 border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="font-label text-label-lg text-light-primary">ระบบแนะนำ: เกรด <span id="grade-suggested-label">${suggested}</span></span>
+                  <p class="font-body text-body-md text-light-on-surface-variant">อัตราสกัดคำนวณอัตโนมัติ: ${((dryKg / lot.leafWeightKg) * 100).toFixed(2)}%</p>
+                </div>
+                <select id="grade-final" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-lg">
+                  <option value="A" ${suggested === 'A' ? 'selected' : ''}>ยืนยันเกรด A</option>
+                  <option value="B" ${suggested === 'B' ? 'selected' : ''}>ยืนยันเกรด B</option>
+                  <option value="C" ${suggested === 'C' ? 'selected' : ''}>ยืนยันเกรด C</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="submit" class="py-2.5 px-5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  บันทึกผลทดสอบและยืนยันเกรด
+                </button>
+                <button type="button" data-open-qr="${lot.lot_id}" class="py-2.5 px-4 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+                  ออกรหัส QR ล็อตนี้
+                </button>
+              </div>
+            </form>
+          `;
+        } else {
+          tabBody = `
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-md">จ่ายเงินเกษตรกรเมื่อชั่งน้ำหนักเสร็จ</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant">ราคารับซื้อปัจจุบัน: ${fmtNum(state.settings.pricePerKg, 2)} บาท/กก.</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${state.lots.slice().reverse().map(l => {
+                  const fm = getFarm(l.farm_id);
+                  const frm = getFarmer(fm.farmer_id);
+                  const calcAmt = l.leafWeightKg * state.settings.pricePerKg;
+                  const isPaid = l.payment && l.payment.status.includes('จ่ายแล้ว');
+                  return `
+                    <div class="p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+                      <div>
+                        <div class="font-mono text-mono-md text-light-primary">${l.lot_id}</div>
+                        <div class="font-body text-body-md">${frm.name} · ${fmtNum(l.leafWeightKg)} กก.</div>
+                        <div class="font-headline text-title-md text-light-on-surface tabular-nums">${fmtNum(l.payment?.amount || calcAmt)} บาท</div>
+                      </div>
+                      <button type="button" data-pay-lot="${l.lot_id}" ${isPaid ? 'disabled' : ''} class="px-3.5 py-2 rounded font-label text-label-lg ${isPaid ? 'bg-success-container text-on-success-container cursor-default' : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'}">
+                        ${isPaid ? 'จ่ายแล้ว' : 'ยืนยันจ่ายเงิน'}
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex flex-col gap-gutter-md">
+            <div class="pb-3 border-b border-light-outline-variant flex items-end justify-between gap-2">
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">บัญชีเจ้าหน้าที่จุดรับใบ</div>
+                <h1 class="font-headline text-headline-lg text-light-on-surface">นิภา ศรีสุข · ศูนย์รับใบราชบุรี</h1>
+              </div>
+            </div>
+
+            <div role="tablist" class="inline-flex flex-wrap gap-1 p-1 rounded bg-light-surface-container self-start">
+              ${tabs.map(t => `
+                <button type="button" role="tab" aria-selected="${state.staffTab === t.id}" data-staff-tab="${t.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm font-label text-label-lg transition-colors ${state.staffTab === t.id ? 'bg-light-surface-container-lowest text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface'}">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">${t.icon}</span>
+                  <span>${t.label}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            ${tabBody}
+          </div>
+        `;
+      }
+
+      // ========================
+      // VIEW: ADMIN
+      // ========================
+      function renderAdmin() {
+        const totalLeafKg = state.lots.reduce((s, l) => s + l.leafWeightKg, 0);
+        const totalLeafTons = totalLeafKg / 1000;
+        const gradedLots = state.lots.filter(l => l.batch);
+        const totalFiberKg = gradedLots.reduce((s, l) => s + l.batch.dryFiberKg, 0);
+        const avgExtPct = gradedLots.length
+          ? (totalFiberKg / gradedLots.reduce((s, l) => s + l.leafWeightKg, 0)) * 100
+          : 0;
+        const totalPaid = state.lots.reduce((s, l) => s + (l.payment && l.payment.status.includes('จ่ายแล้ว') ? l.payment.amount : 0), 0);
+
+        const stockByGrade = { A: 0, B: 0, C: 0 };
+        state.lots.forEach(l => {
+          if (l.batch && l.status !== 'ขายแล้ว') {
+            stockByGrade[l.batch.grade] = (stockByGrade[l.batch.grade] || 0) + l.batch.dryFiberKg;
+          }
+        });
+
+        const tabs = [
+          { id: 'dashboard', label: 'แดชบอร์ดภาพรวม', icon: 'dashboard' },
+          { id: 'queues', label: 'จัดการคิวรับใบ', icon: 'event_note' },
+          { id: 'settings', label: 'ตั้งค่า & ส่งออก CSV', icon: 'settings' }
+        ];
+
+        let tabBody = '';
+        if (state.adminTab === 'dashboard') {
+          const targetTons = 100;
+          const pctTons = Math.min(100, (totalLeafTons / targetTons) * 100);
+          const pctFarmers = Math.min(100, (state.farmers.length / 30) * 100);
+          const monthlyData = [
+            { m: 'ก.ย.', tons: 4.2 },
+            { m: 'ต.ค.', tons: 6.8 },
+            { m: 'พ.ย.', tons: 9.4 },
+            { m: 'ธ.ค.', tons: Number(totalLeafTons.toFixed(1)) }
+          ];
+
+          tabBody = `
+            <div class="flex flex-col gap-gutter-lg">
+              <!-- KPI Grid -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">ใบที่รับซื้อเดือนนี้</div>
+                  <div class="font-headline text-headline-lg text-light-primary tabular-nums">${fmtNum(totalLeafTons, 2)} ตัน</div>
+                  <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">(${fmtNum(totalLeafKg)} กก.)</div>
+                </article>
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">เส้นใยแห้งที่ผลิตได้</div>
+                  <div class="font-headline text-headline-lg text-light-primary tabular-nums">${fmtNum(totalFiberKg, 1)} กก.</div>
+                  <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">อัตราสกัดเฉลี่ย ${avgExtPct.toFixed(2)}%</div>
+                </article>
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">เกษตรกร & เงินที่จ่ายรวม</div>
+                  <div class="font-headline text-headline-lg text-light-secondary tabular-nums">${fmtNum(totalPaid)} บ.</div>
+                  <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">เกษตรกร ${state.farmers.length} ราย</div>
+                </article>
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+                  <div class="font-label text-label-sm text-light-on-surface-variant">ใบที่เบี่ยงจากการเผา/ไถกลบ</div>
+                  <div class="font-headline text-headline-lg text-success tabular-nums">${fmtNum(totalLeafKg)} กก.</div>
+                  <div class="font-body text-body-md text-light-on-surface-variant tabular-nums">${fmtNum(totalLeafTons, 2)} ตันใบสด</div>
+                </article>
+              </div>
+
+              <!-- Stock by Grade + Target Progress + Trend Chart -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+                <section class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                  <h2 class="font-headline text-headline-md">สต็อกเส้นใยพร้อมขายแยกเกรด</h2>
+                  <div class="grid grid-cols-3 gap-2">
+                    <div class="p-3 rounded bg-success-container text-on-success-container text-center">
+                      <div class="font-label text-label-sm">เกรด A</div>
+                      <div class="font-headline text-title-md tabular-nums">${fmtNum(stockByGrade.A, 1)} กก.</div>
+                    </div>
+                    <div class="p-3 rounded bg-warning-container text-on-warning-container text-center">
+                      <div class="font-label text-label-sm">เกรด B</div>
+                      <div class="font-headline text-title-md tabular-nums">${fmtNum(stockByGrade.B, 1)} กก.</div>
+                    </div>
+                    <div class="p-3 rounded bg-light-surface-container text-light-on-surface text-center">
+                      <div class="font-label text-label-sm">เกรด C</div>
+                      <div class="font-headline text-title-md tabular-nums">${fmtNum(stockByGrade.C, 1)} กก.</div>
+                    </div>
+                  </div>
+                  <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-2">
+                    <div class="flex justify-between font-label text-label-sm">
+                      <span>ความคืบหน้าเป้าใบรับซื้อ (100 ตัน/เดือน)</span>
+                      <span class="tabular-nums">${fmtNum(totalLeafTons, 1)} / 100 ตัน</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-primary" style="width:${pctTons}%"></div>
+                    </div>
+                    <div class="flex justify-between font-label text-label-sm">
+                      <span>ความคืบหน้าเครือข่ายเกษตรกร (30+ ราย)</span>
+                      <span class="tabular-nums">${state.farmers.length} / 30 ราย</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-secondary" style="width:${pctFarmers}%"></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <h2 class="font-headline text-headline-md">แนวโน้มปริมาณรับซื้อใบรายเดือน (ตัน)</h2>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">ภาพรวมรายเดือน</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-3 items-end h-44 pt-4 px-2 border-b border-light-outline-variant">
+                    ${monthlyData.map(d => {
+                      const hPct = Math.max(15, Math.min(100, (d.tons / 15) * 100));
+                      return `
+                        <div class="flex flex-col items-center justify-end h-full gap-1.5">
+                          <span class="font-mono text-label-sm tabular-nums text-light-primary">${d.tons} ตัน</span>
+                          <div class="w-full max-w-[56px] rounded-t bg-light-primary" style="height:${hPct}%"></div>
+                          <span class="font-label text-label-sm text-light-on-surface-variant pb-1">${d.m}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </section>
+              </div>
+            </div>
+          `;
+        } else if (state.adminTab === 'queues') {
+          tabBody = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <form id="form-admin-quota" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3 self-start">
+                <h2 class="font-headline text-headline-md">กำหนดกำลังรับต่อวัน</h2>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">น้ำหนักใบสูงสุดต่อวัน (กก.)</span>
+                  <input id="quota-kg" type="number" value="${state.settings.dailyQuotaKg}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">จำนวนคิวสูงสุดต่อวัน</span>
+                  <input id="quota-slots" type="number" value="${state.settings.dailyQuotaSlots}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                </label>
+                <button type="submit" class="py-2 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg">บันทึกกำลังรับ</button>
+              </form>
+
+              <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <h3 class="font-headline text-headline-md">ตารางคิวรับใบทั้งหมด (${state.bookings.length} คิว)</h3>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                        <th class="py-2 pr-3">รหัสคิว</th>
+                        <th class="py-2 pr-3">สวน / จังหวัด</th>
+                        <th class="py-2 pr-3">วันเวลา</th>
+                        <th class="py-2 pr-3">น้ำหนักประมาณ</th>
+                        <th class="py-2">สถานะ</th>
+                      </tr>
+                    </thead>
+                    <tbody class="font-body text-body-md">
+                      ${state.bookings.map(b => {
+                        const fm = getFarm(b.farm_id);
+                        return `
+                          <tr class="border-b border-light-outline-variant/60">
+                            <td class="py-2 pr-3 font-mono text-mono-md">${b.id}</td>
+                            <td class="py-2 pr-3">${fm.label} (${fm.province})</td>
+                            <td class="py-2 pr-3 tabular-nums">${b.date} ${b.slot}</td>
+                            <td class="py-2 pr-3 tabular-nums">${fmtNum(b.estWeightKg)} กก.</td>
+                            <td class="py-2">${b.status}</td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          tabBody = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <form id="form-admin-settings" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <h2 class="font-headline text-headline-md">ตั้งค่าราคาและเกณฑ์มาตรฐาน</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">ราคารับซื้อใบ (บาท/กก.)</span>
+                    <input id="set-price" type="number" step="0.1" value="${state.settings.pricePerKg}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">อัตราสกัดอ้างอิงโดยประมาณ (%)</span>
+                    <input id="set-ext" type="number" step="0.1" value="${state.settings.refExtractionPct}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                  </label>
+                </div>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">เกณฑ์เกรด A (แนวทางเริ่มต้น)</span>
+                  <input id="set-grade-a" type="text" value="${state.settings.gradeCriteria.A}" class="rounded border border-light-outline-variant px-3 py-2 text-body-md">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">เกณฑ์เกรด B</span>
+                  <input id="set-grade-b" type="text" value="${state.settings.gradeCriteria.B}" class="rounded border border-light-outline-variant px-3 py-2 text-body-md">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">เกณฑ์เกรด C</span>
+                  <input id="set-grade-c" type="text" value="${state.settings.gradeCriteria.C}" class="rounded border border-light-outline-variant px-3 py-2 text-body-md">
+                </label>
+                <button type="submit" class="py-2.5 px-5 rounded bg-light-primary text-light-on-primary font-label text-label-lg self-start">บันทึกการตั้งค่า</button>
+              </form>
+
+              <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3 self-start">
+                <h3 class="font-headline text-headline-md">ส่งออกรายงาน CSV</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">สร้างข้อมูลตาราง CSV เพื่อคัดลอกไปเปิดใน Excel หรือ Google Sheets</p>
+                <button type="button" data-export-csv="lots" class="inline-flex items-center justify-between px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-label text-label-lg">
+                  <span>รายงานล็อตทั้งหมด (${state.lots.length} ล็อต)</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+                </button>
+                <button type="button" data-export-csv="payments" class="inline-flex items-center justify-between px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-label text-label-lg">
+                  <span>รายงานการจ่ายเงิน</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+                </button>
+                <button type="button" data-export-csv="farmers" class="inline-flex items-center justify-between px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-label text-label-lg">
+                  <span>รายชื่อเกษตรกรและสวน (${state.farmers.length} ราย)</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex flex-col gap-gutter-md">
+            <div class="pb-3 border-b border-light-outline-variant flex items-end justify-between gap-2">
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">ผู้ดูแลระบบ</div>
+                <h1 class="font-headline text-headline-lg text-light-on-surface">เซน สุดหล่อ · ศูนย์บริหารโครงการ PineFiber</h1>
+              </div>
+            </div>
+            <div role="tablist" class="inline-flex flex-wrap gap-1 p-1 rounded bg-light-surface-container self-start">
+              ${tabs.map(t => `
+                <button type="button" role="tab" aria-selected="${state.adminTab === t.id}" data-admin-tab="${t.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm font-label text-label-lg transition-colors ${state.adminTab === t.id ? 'bg-light-surface-container-lowest text-light-primary' : 'text-light-on-surface-variant hover:text-light-on-surface'}">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">${t.icon}</span>
+                  <span>${t.label}</span>
+                </button>
+              `).join('')}
+            </div>
+            ${tabBody}
+          </div>
+        `;
+      }
+
+      // ========================
+      // VIEW: B2B CUSTOMER
+      // ========================
+      function renderB2B() {
+        const cust = state.customers.find(c => c.id === state.activeCustomerId) || state.customers[0];
+        const stockByGrade = { A: 0, B: 0, C: 0 };
+        state.lots.forEach(l => {
+          if (l.batch && l.status !== 'ขายแล้ว') {
+            stockByGrade[l.batch.grade] += l.batch.dryFiberKg;
+          }
+        });
+
+        return `
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="pb-3 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <div class="font-label text-label-sm text-light-on-surface-variant">บัญชีลูกค้า B2B</div>
+                <h1 class="font-headline text-headline-lg text-light-on-surface">${cust.company} · ${cust.businessType}</h1>
+              </div>
+              <select id="select-demo-customer" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-label text-label-lg">
+                ${state.customers.map(c => `<option value="${c.id}" ${c.id === cust.id ? 'selected' : ''}>${c.company} (${c.businessType})</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- Stock & Fiber Visual -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+              <div class="lg:col-span-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFmBspYxnVLrdJ_QnuLpcM-UuTPyyM1FoZXY4vwvgouiMMjDxybE2Y7PfhFvmtDxf8SbcTAP8B09lEmNXo-ayHA7sc44pcD2FfuV9cRj7sikAaVzLCAk34srf220E2V9nXo7U8t2h2TiXYqCTdTEYcrQh7AIQ9qEJoP0-BOyXv4IQ1IrsC010pmT1pd_iblR3-pUMV16kLuEq_gz_xzlKAXHpVTROhyIjrOFuPM8wpX-OTqU7wHvjXygNmtlKjaZg" alt="เส้นใยใบสับปะรดแห้งคัดเกรด PineFiber" class="w-full h-48 object-cover rounded border border-light-outline-variant">
+              </div>
+              <div class="lg:col-span-8 flex flex-col gap-3">
+                <h2 class="font-headline text-headline-md">สต็อกเส้นใยพร้อมจำหน่ายตามเกรด</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="p-3 rounded bg-success-container text-on-success-container">
+                    <div class="font-label text-label-sm">เกรด A (สิ่งทอพรีเมียม)</div>
+                    <div class="font-headline text-headline-md tabular-nums">${fmtNum(stockByGrade.A, 1)} กก.</div>
+                  </div>
+                  <div class="p-3 rounded bg-warning-container text-on-warning-container">
+                    <div class="font-label text-label-sm">เกรด B (หนังพืช/คอมโพสิต)</div>
+                    <div class="font-headline text-headline-md tabular-nums">${fmtNum(stockByGrade.B, 1)} กก.</div>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container text-light-on-surface">
+                    <div class="font-label text-label-sm">เกรด C (กระดาษพิเศษ)</div>
+                    <div class="font-headline text-headline-md tabular-nums">${fmtNum(stockByGrade.C, 1)} กก.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+              <!-- Order / Sample Form -->
+              <form id="form-b2b-order" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <h2 class="font-headline text-headline-md">ส่งคำขอตัวอย่าง / สั่งซื้อเส้นใย</h2>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">ชื่อบริษัท</span>
+                  <input id="b2b-company" type="text" value="${cust.company}" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">ประเภทธุรกิจ</span>
+                  <select id="b2b-biz-type" class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                    ${BUSINESS_TYPES.map(bt => `<option value="${bt}" ${bt === cust.businessType ? 'selected' : ''}>${bt}</option>`).join('')}
+                  </select>
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">เกรดที่ต้องการ</span>
+                    <select id="b2b-grade" class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                      <option value="A">เกรด A</option>
+                      <option value="B">เกรด B</option>
+                      <option value="C">เกรด C</option>
+                    </select>
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg">ปริมาณ (กก.)</span>
+                    <input id="b2b-qty" type="number" min="1" step="0.5" value="15" required class="rounded border border-light-outline-variant px-3 py-2 text-body-lg tabular-nums">
+                  </label>
+                </div>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-lg">ประเภทคำขอ</span>
+                  <select id="b2b-req-type" class="rounded border border-light-outline-variant px-3 py-2 text-body-lg">
+                    <option value="ขอตัวอย่าง">ขอตัวอย่างทดสอบ</option>
+                    <option value="สั่งซื้อ">สั่งซื้อเชิงพาณิชย์</option>
+                  </select>
+                </label>
+                <button type="submit" class="py-2.5 px-5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  ส่งคำขอ B2B
+                </button>
+              </form>
+
+              <!-- Order & Lot Traceability History -->
+              <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-3">
+                <h2 class="font-headline text-headline-md">ประวัติคำสั่งซื้อและล็อตที่ส่งมอบ</h2>
+                <div class="flex flex-col gap-2">
+                  ${state.orders.map(o => {
+                    const c = state.customers.find(x => x.id === o.customer_id) || { company: 'ลูกค้า B2B' };
+                    return `
+                      <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <div class="font-label text-label-lg">${o.id} · ${o.type} เกรด ${o.grade} (${fmtNum(o.qtyKg, 1)} กก.)</div>
+                          <div class="font-body text-body-md text-light-on-surface-variant">${c.company} · สถานะ: ${o.status}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono text-mono-md text-light-primary">${o.lot_id}</span>
+                          <button type="button" data-trace-lot="${o.lot_id}" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+                            เปิดหน้า QR ล็อต
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ========================
+      // WIRE EVENTS AFTER RENDER
+      // ========================
+      function bindEvents() {
+        // Common QR triggers
+        document.querySelectorAll('[data-open-qr]').forEach(btn => {
+          btn.onclick = () => openQrModal(btn.getAttribute('data-open-qr'));
+        });
+        document.querySelectorAll('[data-trace-lot]').forEach(btn => {
+          btn.onclick = () => {
+            state.role = 'public';
+            state.publicView = 'trace';
+            state.traceLotId = btn.getAttribute('data-trace-lot');
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+        });
+        document.querySelectorAll('[data-quick-role]').forEach(btn => {
+          btn.onclick = () => {
+            const target = btn.getAttribute('data-quick-role');
+            if (state.loggedInRole === target) {
+              state.role = target;
+            } else {
+              state.loginSelectedRole = target;
+              state.role = 'login';
+            }
+            saveState();
+            render();
+          };
+        });
+
+        // Login events (select role, then enter username + password before entering)
+        document.querySelectorAll('[data-login-role]').forEach(btn => {
+          btn.onclick = () => {
+            state.loginSelectedRole = btn.getAttribute('data-login-role');
+            saveState();
+            render();
+          };
+        });
+        const btnAutofill = document.getElementById('btn-autofill-login');
+        if (btnAutofill) {
+          btnAutofill.onclick = () => {
+            const info = ROLE_ACCOUNTS[state.loginSelectedRole || 'farmer'];
+            document.getElementById('login-username').value = info.presetId;
+            document.getElementById('login-password').value = info.presetPass;
+            const errEl = document.getElementById('login-error-msg');
+            if (errEl) errEl.classList.add('hidden');
+          };
+        }
+        const btnTogglePass = document.getElementById('btn-toggle-pass');
+        if (btnTogglePass) {
+          btnTogglePass.onclick = () => {
+            const inp = document.getElementById('login-password');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+          };
+        }
+        const formLogin = document.getElementById('form-login-submit');
+        if (formLogin) {
+          formLogin.onsubmit = (e) => {
+            e.preventDefault();
+            const userVal = (document.getElementById('login-username')?.value || '').trim().toLowerCase();
+            const passVal = (document.getElementById('login-password')?.value || '').trim();
+            const errEl = document.getElementById('login-error-msg');
+
+            const matched = Object.entries(ROLE_ACCOUNTS).find(([key, acc]) => {
+              const matchId = userVal === acc.presetId.toLowerCase() || (key === 'b2b' && userVal === 'b2b');
+              return matchId && passVal === acc.presetPass;
+            });
+
+            if (!matched) {
+              if (errEl) {
+                errEl.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+                errEl.classList.remove('hidden');
+              }
+              return;
+            }
+
+            const [targetRole, info] = matched;
+            state.loginSelectedRole = targetRole;
+            state.loggedInRole = targetRole;
+            state.role = targetRole;
+            if (targetRole === 'farmer') state.farmerTab = 'book';
+            else if (targetRole === 'staff') state.staffTab = 'intake';
+            else if (targetRole === 'admin') state.adminTab = 'dashboard';
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`เข้าสู่ระบบ${info.label}เรียบร้อยแล้ว`);
+          };
+        }
+        const btnLogout = document.getElementById('btn-logout-now');
+        if (btnLogout) {
+          btnLogout.onclick = () => {
+            state.loggedInRole = null;
+            state.role = 'public';
+            state.publicView = 'home';
+            saveState();
+            render();
+            showToast('ออกจากระบบแล้ว');
+          };
+        }
+
+        // Public events
+        const formTrace = document.getElementById('form-public-trace');
+        if (formTrace) {
+          formTrace.onsubmit = (e) => {
+            e.preventDefault();
+            const val = document.getElementById('input-trace-lot').value.trim().toUpperCase();
+            state.traceLotId = val || 'PF-2569-RB-0001';
+            state.publicView = 'trace';
+            saveState();
+            render();
+          };
+        }
+        const btnBackHome = document.getElementById('btn-back-public-home');
+        if (btnBackHome) btnBackHome.onclick = () => { state.publicView = 'home'; saveState(); render(); };
+        const btnOpenQrTrace = document.getElementById('btn-open-qr-trace');
+        if (btnOpenQrTrace) btnOpenQrTrace.onclick = () => openQrModal(state.traceLotId);
+        const selTrace = document.getElementById('select-trace-lot');
+        if (selTrace) selTrace.onchange = () => { state.traceLotId = selTrace.value; saveState(); render(); };
+
+        // Farmer events
+        const selFarmer = document.getElementById('select-demo-farmer');
+        if (selFarmer) selFarmer.onchange = () => { state.activeFarmerId = selFarmer.value; saveState(); render(); };
+        document.querySelectorAll('[data-farmer-tab]').forEach(btn => {
+          btn.onclick = () => { state.farmerTab = btn.getAttribute('data-farmer-tab'); saveState(); render(); };
+        });
+        const formBook = document.getElementById('form-farmer-book');
+        if (formBook) {
+          formBook.onsubmit = (e) => {
+            e.preventDefault();
+            const date = document.getElementById('book-date').value;
+            const estWeightKg = Number(document.getElementById('book-weight').value);
+            const dayBookings = state.bookings.filter(b => b.date === date && b.status !== 'ยกเลิก');
+            const dayKg = dayBookings.reduce((s, b) => s + b.estWeightKg, 0);
+            if (dayBookings.length >= state.settings.dailyQuotaSlots || dayKg + estWeightKg > state.settings.dailyQuotaKg) {
+              showToast('คิวหรือน้ำหนักรวมในวันที่เลือกเต็มกำลังรับแล้ว กรุณาเลือกวันอื่น');
+              return;
+            }
+            const newId = `BK-${206 + state.bookings.length}`;
+            state.bookings.unshift({
+              id: newId,
+              farm_id: document.getElementById('book-farm-id').value,
+              date,
+              slot: document.getElementById('book-slot').value,
+              estWeightKg,
+              plannedCutDatetime: new Date(document.getElementById('book-cut').value).toISOString(),
+              status: 'นัดแล้ว'
+            });
+            saveState();
+            render();
+            showToast(`นัดคิว ${newId} สำเร็จ`);
+          };
+        }
+        const formRegFarm = document.getElementById('form-register-farm');
+        if (formRegFarm) {
+          formRegFarm.onsubmit = (e) => {
+            e.preventDefault();
+            const newFarmId = `F-0${state.farms.length + 1}`;
+            state.farms.push({
+              id: newFarmId,
+              farmer_id: state.activeFarmerId,
+              label: document.getElementById('reg-label').value.trim(),
+              province: document.getElementById('reg-province').value,
+              district: document.getElementById('reg-district').value.trim(),
+              subdistrict: document.getElementById('reg-subdistrict').value.trim(),
+              coords: document.getElementById('reg-coords').value.trim(),
+              areaRai: Number(document.getElementById('reg-rai').value),
+              variety: document.getElementById('reg-variety').value.trim(),
+              harvestWindow: document.getElementById('reg-harvest').value.trim()
+            });
+            saveState();
+            render();
+            showToast(`ลงทะเบียนสวน ${newFarmId} เรียบร้อยแล้ว`);
+          };
+        }
+
+        // Staff events
+        document.querySelectorAll('[data-staff-tab]').forEach(btn => {
+          btn.onclick = () => { state.staffTab = btn.getAttribute('data-staff-tab'); saveState(); render(); };
+        });
+        const formIntake = document.getElementById('form-staff-intake');
+        if (formIntake) {
+          formIntake.onsubmit = (e) => {
+            e.preventDefault();
+            const bkId = document.getElementById('intake-booking-id').value;
+            const bk = state.bookings.find(b => b.id === bkId);
+            const farmId = bk ? bk.farm_id : state.farms[0].id;
+            const fm = getFarm(farmId);
+            const lotId = generateNextLotId(fm.province);
+            const weight = Number(document.getElementById('intake-weight').value);
+            if (bk) bk.status = 'มาแล้ว';
+            state.lots.push({
+              lot_id: lotId,
+              booking_id: bkId || 'WALKIN',
+              farm_id: farmId,
+              leafWeightKg: weight,
+              plantAgeMonths: Number(document.getElementById('intake-age').value),
+              leafLengthCm: Number(document.getElementById('intake-len').value),
+              defectNote: document.getElementById('intake-defect').value.trim(),
+              cut_datetime: new Date(document.getElementById('intake-cut').value).toISOString(),
+              received_datetime: new Date().toISOString(),
+              decorticated_datetime: null,
+              status: 'รับแล้ว',
+              steps: [],
+              quality: null,
+              batch: null,
+              payment: { amount: weight * state.settings.pricePerKg, paidAt: null, status: 'รอจ่ายเงิน' }
+            });
+            state.selectedLotForProcess = lotId;
+            state.selectedLotForGrade = lotId;
+            saveState();
+            render();
+            showToast(`สร้างล็อต ${lotId} สำเร็จ`);
+          };
+        }
+        document.querySelectorAll('[data-pick-process-lot]').forEach(btn => {
+          btn.onclick = () => { state.selectedLotForProcess = btn.getAttribute('data-pick-process-lot'); saveState(); render(); };
+        });
+        const selProc = document.getElementById('select-process-lot');
+        if (selProc) selProc.onchange = () => { state.selectedLotForProcess = selProc.value; saveState(); render(); };
+        document.querySelectorAll('[data-complete-step]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.getAttribute('data-complete-step'));
+            const lotId = btn.getAttribute('data-lot-id');
+            const lot = state.lots.find(l => l.lot_id === lotId);
+            if (!lot) return;
+            const stepName = PROCESS_STEP_NAMES[idx];
+            const nowIso = new Date().toISOString();
+            let rec = lot.steps.find(s => s.name === stepName);
+            if (!rec) {
+              rec = { name: stepName, start: nowIso, end: nowIso, recorder: 'นิภา ศรีสุข' };
+              lot.steps.push(rec);
+            } else {
+              rec.end = nowIso;
+            }
+            if (idx === 0 && !lot.decorticated_datetime) {
+              lot.decorticated_datetime = nowIso;
+              lot.status = 'กำลังสกัด';
+            } else if (idx === 3) {
+              lot.status = 'กำลังตาก';
+            } else if (idx === 4) {
+              lot.status = 'คัดเกรดแล้ว';
+            } else if (idx === 5) {
+              lot.status = 'บรรจุแล้ว';
+            }
+            saveState();
+            render();
+            showToast(`บันทึกขั้นตอน "${stepName}" ของ ${lotId} แล้ว`);
+          };
+        });
+        const selGradeLot = document.getElementById('select-grade-lot');
+        if (selGradeLot) selGradeLot.onchange = () => { state.selectedLotForGrade = selGradeLot.value; saveState(); render(); };
+        const formGrade = document.getElementById('form-staff-grade');
+        if (formGrade) {
+          formGrade.onsubmit = (e) => {
+            e.preventDefault();
+            const lot = state.lots.find(l => l.lot_id === state.selectedLotForGrade);
+            if (!lot) return;
+            const dryKg = Number(document.getElementById('grade-dry-kg').value);
+            const grade = document.getElementById('grade-final').value;
+            lot.quality = {
+              avgLengthCm: Number(document.getElementById('grade-len').value),
+              moisturePct: Number(document.getElementById('grade-moist').value),
+              tensileMpa: Number(document.getElementById('grade-tensile').value),
+              color: document.getElementById('grade-color').value.trim(),
+              clean: document.getElementById('grade-clean').value.trim(),
+              note: 'ตรวจสอบโดยเจ้าหน้าที่'
+            };
+            lot.batch = { dryFiberKg: dryKg, grade };
+            if (lot.status === 'รับแล้ว' || lot.status === 'กำลังสกัด' || lot.status === 'กำลังตาก') {
+              lot.status = 'คัดเกรดแล้ว';
+            }
+            saveState();
+            render();
+            showToast(`ยืนยันเกรด ${grade} สำหรับ ${lot.lot_id} แล้ว`);
+          };
+        }
+        document.querySelectorAll('[data-pay-lot]').forEach(btn => {
+          btn.onclick = () => {
+            const lotId = btn.getAttribute('data-pay-lot');
+            const lot = state.lots.find(l => l.lot_id === lotId);
+            if (!lot) return;
+            lot.payment = {
+              amount: lot.leafWeightKg * state.settings.pricePerKg,
+              paidAt: new Date().toISOString(),
+              status: 'จ่ายแล้ว'
+            };
+            saveState();
+            render();
+            showToast(`บันทึกจ่ายเงินสำหรับ ${lotId} สำเร็จ`);
+          };
+        });
+
+        // Admin events
+        document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+          btn.onclick = () => { state.adminTab = btn.getAttribute('data-admin-tab'); saveState(); render(); };
+        });
+        const formQuota = document.getElementById('form-admin-quota');
+        if (formQuota) {
+          formQuota.onsubmit = (e) => {
+            e.preventDefault();
+            state.settings.dailyQuotaKg = Number(document.getElementById('quota-kg').value);
+            state.settings.dailyQuotaSlots = Number(document.getElementById('quota-slots').value);
+            saveState();
+            render();
+            showToast('อัปเดตกำลังรับต่อวันแล้ว');
+          };
+        }
+        const formSettings = document.getElementById('form-admin-settings');
+        if (formSettings) {
+          formSettings.onsubmit = (e) => {
+            e.preventDefault();
+            state.settings.pricePerKg = Number(document.getElementById('set-price').value);
+            state.settings.refExtractionPct = Number(document.getElementById('set-ext').value);
+            state.settings.gradeCriteria = {
+              A: document.getElementById('set-grade-a').value.trim(),
+              B: document.getElementById('set-grade-b').value.trim(),
+              C: document.getElementById('set-grade-c').value.trim()
+            };
+            saveState();
+            render();
+            showToast('บันทึกการตั้งค่าระบบแล้ว');
+          };
+        }
+        document.querySelectorAll('[data-export-csv]').forEach(btn => {
+          btn.onclick = () => {
+            const kind = btn.getAttribute('data-export-csv');
+            if (kind === 'lots') {
+              const rows = [['lot_id', 'farm_id', 'province', 'leaf_kg', 'dry_fiber_kg', 'grade', 'status']];
+              state.lots.forEach(l => {
+                const fm = getFarm(l.farm_id);
+                rows.push([l.lot_id, l.farm_id, fm.province, l.leafWeightKg, l.batch?.dryFiberKg ?? '', l.batch?.grade ?? '', l.status]);
+              });
+              openCsvModal('รายงานล็อตทั้งหมด', rows);
+            } else if (kind === 'payments') {
+              const rows = [['lot_id', 'farmer', 'leaf_kg', 'amount_thb', 'status', 'paid_at']];
+              state.lots.forEach(l => {
+                const fm = getFarm(l.farm_id);
+                const frm = getFarmer(fm.farmer_id);
+                rows.push([l.lot_id, frm.name, l.leafWeightKg, l.payment?.amount ?? 0, l.payment?.status ?? '', l.payment?.paidAt ?? '']);
+              });
+              openCsvModal('รายงานการจ่ายเงิน', rows);
+            } else {
+              const rows = [['farmer_id', 'name', 'phone', 'registered_at']];
+              state.farmers.forEach(f => rows.push([f.id, f.name, f.phone, f.registeredAt]));
+              openCsvModal('รายชื่อเกษตรกร', rows);
+            }
+          };
+        });
+
+        // B2B events
+        const selCust = document.getElementById('select-demo-customer');
+        if (selCust) selCust.onchange = () => { state.activeCustomerId = selCust.value; saveState(); render(); };
+        const formB2B = document.getElementById('form-b2b-order');
+        if (formB2B) {
+          formB2B.onsubmit = (e) => {
+            e.preventDefault();
+            const grade = document.getElementById('b2b-grade').value;
+            const qty = Number(document.getElementById('b2b-qty').value);
+            const matchedLot = state.lots.find(l => l.batch && l.batch.grade === grade && l.status !== 'ขายแล้ว') || state.lots[0];
+            const newOrdId = `ORD-${504 + state.orders.length}`;
+            state.orders.unshift({
+              id: newOrdId,
+              customer_id: state.activeCustomerId,
+              grade,
+              qtyKg: qty,
+              type: document.getElementById('b2b-req-type').value,
+              status: 'รับคำขอแล้ว',
+              lot_id: matchedLot.lot_id,
+              createdAt: '2569-12-03'
+            });
+            saveState();
+            render();
+            showToast(`ส่งคำขอ ${newOrdId} เรียบร้อยแล้ว`);
+          };
+        }
+      }
+
+      function render() {
+        renderRoleSwitcher();
+        const main = document.getElementById('main-content');
+        if (state.role === 'public') main.innerHTML = renderPublic();
+        else if (state.role === 'login') main.innerHTML = renderLogin();
+        else if (state.role === 'farmer') main.innerHTML = renderFarmer();
+        else if (state.role === 'staff') main.innerHTML = renderStaff();
+        else if (state.role === 'admin') main.innerHTML = renderAdmin();
+        else main.innerHTML = renderB2B();
+        bindEvents();
+      }
+
+      // แก้ปัญหา: หน้าพรีวิวบางแห่ง (iframe แบบ sandbox) บล็อกการ submit ฟอร์ม
+      // ทำให้ onsubmit ไม่ทำงาน จึงดักการกดปุ่ม submit และการกด Enter เอง แล้วเรียก onsubmit โดยตรง
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[type="submit"], input[type="submit"]');
+        if (!btn) return;
+        const form = btn.form || btn.closest('form');
+        if (!form || typeof form.onsubmit !== 'function') return;
+        e.preventDefault();
+        if (!form.noValidate && typeof form.reportValidity === 'function' && !form.reportValidity()) return;
+        form.onsubmit({ preventDefault() {}, target: form, currentTarget: form });
+      }, true);
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        const input = e.target.closest('input');
+        if (!input || input.type === 'submit' || input.type === 'button') return;
+        const form = input.form || input.closest('form');
+        if (!form || typeof form.onsubmit !== 'function') return;
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"], input[type="submit"]');
+        if (btn) btn.click();
+      }, true);
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
